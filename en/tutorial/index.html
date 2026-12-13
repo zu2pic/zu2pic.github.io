@@ -279,6 +279,7 @@
       <li><a href="#avanzado">Advanced mode</a></li>
       <li><a href="#resultado">Final result: Moon, chromosphere and stars</a></li>
       <li><a href="#guardar">Files, projects and presets</a></li>
+      <li><a href="#photoshop">Photoshop: layers and panel</a></li>
       <li><a href="#mas">Practice photos, language and license</a></li>
       <li><a href="#consejos">Tips</a></li>
     </ol>
@@ -289,11 +290,11 @@
       <p class="num">1</p>
       <h2>Before you start</h2>
       <div class="texto">
-        <p><b>The photos.</b> Your series of totality exposures, as RAW (Canon, Nikon, Sony, Fujifilm, Panasonic, Olympus, Pentax, DNG) or TIFF. The more different exposures, the more corona: the short ones keep the prominences and the Moon's edge, and the long ones the distant streamers and the earthshine. Several photos of each exposure reduce the noise.</p>
+        <p><b>The photos.</b> Your series of totality exposures, ideally as RAW (Canon, Nikon, Sony, Fujifilm, Panasonic, Olympus, Pentax, DNG). FITS files from astronomy cameras and TIFF also work and, if you have nothing else, JPG or PNG. The more different exposures, the more corona: the short ones keep the prominences and the Moon's edge, and the long ones the distant streamers and the earthshine. Several photos of each exposure reduce the noise, and with five or more the hot pixels, cosmic rays and satellites are removed too.</p>
         <p><b>Optional:</b> darks, bias (offset) and flats for calibration. For the chromosphere and the earthshine, the same photos of the series will do.</p>
-        <p><b>Install.</b> On Windows, the installer. On a Mac, open the .dmg and drag Easy Corona to Applications; the first time, <span class="ui">System Settings → Privacy &amp; Security → Open Anyway</span>.</p>
+        <p><b>Install.</b> On Windows, the installer. On a Mac, open the .dmg and drag Easy Corona to Applications; the first time, <span class="ui">System Settings → Privacy &amp; Security → Open Anyway</span>. The app itself tells you about new versions when it opens.</p>
         <p><b>Language and text size.</b> The app opens in your computer's language (English or Spanish). Change it in <span class="ui">View → Idioma · Language</span>, and the text size in <span class="ui">View → Text size</span>; both apply the next time you open it.</p>
-        <p><b>Versions.</b> The free version does everything, at 1200 px and with a watermark, so you can see your corona. Premium saves at full size with Simple mode. Premium+ adds Advanced mode and presets.</p>
+        <p><b>Versions.</b> The free version does everything, at 1200 px and with a watermark, so you can see your corona. Premium saves at full size with Simple mode, makes crops for social media and exports the HDR to FITS. Premium+ adds Advanced mode, presets and Photoshop: the result in layers and the Easy Corona panel.</p>
       </div>
     </div>
   </section>
@@ -307,7 +308,7 @@
           <li><b>Create HDR</b>: from your individual photos.</li>
           <li><b>I already have an HDR</b>: if you already stacked it (with Easy Corona or another program), go straight to enhancing the corona.</li>
           <li><b>Open a saved project…</b> and, below, the recent ones.</li>
-          <li><b>Practice photos</b>: a real eclipse to learn with before using yours (see section 10).</li>
+          <li><b>Practice photos</b>: a real eclipse to learn with before using yours (see section 11).</li>
         </ul>
       </div>
       <figure><img src="../../img/tutorial/en_inicio.jpg" alt="Easy Corona home: Create HDR and I already have an HDR buttons, open a project and practice photos" loading="lazy" width="1600" height="950"><figcaption>Home</figcaption></figure>
@@ -321,17 +322,18 @@
       <div class="texto">
         <p>In <span class="ui">Create HDR</span> → <span class="ui">Create HDR automatically</span>:</p>
         <ol>
-          <li><b>Your eclipse photos</b>: <span class="ui">Add photos…</span> or <span class="ui">Add a folder…</span> (they add up, from several folders). The app reads the exposure of each photo and groups them. Dark, Bias or Offset and Flat subfolders are recognized as calibration, and «Cromosfera» and «Cenicienta» ones as photos for those layers.</li>
-          <li><b>Calibration photos</b> (optional): the darks, bias and flats folders, and the box to apply them when reading the RAW files.</li>
+          <li><b>Your eclipse photos</b>: <span class="ui">Add photos…</span> or <span class="ui">Add a folder…</span> (they add up, from several folders). The app reads the exposure of each photo and groups them. Dark, Bias or Offset and Flat subfolders are recognized as calibration, and «Cromosfera» and «Cenicienta» ones as photos for those layers. If a photo shows the Sun (partial phases, Baily's beads, the diamond ring) or is black, the app suggests setting it aside: it should not go into the HDR.</li>
           <li><b>Moon and chromosphere</b>: with the same photos, which exposures are used for the chromosphere (the fastest) and for the earthshine (the longest). The app proposes a choice by looking at one photo of each exposure.</li>
+          <li><b>Calibration photos</b> (optional): the darks, bias and flats folders, and the box to apply them when reading the RAW files.</li>
           <li><b>Output folder</b>: where the HDR and the final result are saved.</li>
           <li><b>Save results</b>: <span class="ui">Final result only</span> (the intermediate steps go to an internal folder and are deleted) or <span class="ui">All intermediate files</span>.</li>
-          <li>With <span class="ui">When done, enhance the corona all the way to the final result</span>, the app carries on by itself to the final image.</li>
         </ol>
-        <p>Press <span class="ui">Create the HDR</span>. Depending on the number of photos it takes from a few minutes to an hour: the bar at the bottom and the window title show the step and the percentage, and you can cancel it.</p>
-        <p class="nota"><b>Two focal lengths</b> <span class="beta">beta</span>: if you mix photos from two lenses (for example, 600 and 300 mm), the app makes an HDR for each focal length and joins them: the detail of the long one inside the field of the short one.</p>
+        <p><span class="ui">Are my photos good?</span> tells you before you start whether they are enough for a good HDR: the range between the shortest and the longest exposure, big jumps from one to the next, exposures with a single photo, the camera and the time of the series. When it finishes, the same report, with what happened during alignment and how sharp the Moon's edge is, is saved next to the HDR («….informe.txt») and is in <span class="ui">Help → Report on the photos and the HDR…</span>.</p>
+        <p>Press <span class="ui">Create the HDR</span>. Depending on the number of photos it takes from a few minutes to an hour: the bar at the bottom and the window title show the step and the percentage, and you can cancel it. When it's done, the app moves to <span class="ui">Automation</span> with the HDR, ready to enhance it.</p>
+        <p class="nota"><b>Two focal lengths</b> <span class="beta">beta</span>: if you mix photos taken at two focal lengths (for example, 600 and 300 mm), the app makes an HDR for each focal length and joins them: the detail of the long one inside the field of the short one.</p>
       </div>
-      <figure><img src="../../img/tutorial/en_crear_auto.jpg" alt="Create HDR automatically page: eclipse photos, calibration photos, output folder and the Create the HDR button" loading="lazy" width="1600" height="950"><figcaption>Create HDR automatically</figcaption></figure>
+      <figure><img src="../../img/tutorial/en_crear_auto.jpg" alt="Create HDR automatically page: eclipse photos, Moon and chromosphere, calibration photos, output folder and the Create the HDR button" loading="lazy" width="1600" height="950"><figcaption>Create HDR automatically</figcaption></figure>
+      <figure><img src="../../img/tutorial/en_informe.jpg" alt="The «Are my photos good?» report: the exposures with their photos, the range, the jumps and the warnings" loading="lazy" width="1600" height="950"><figcaption>Are my photos good?</figcaption></figure>
     </div>
   </section>
 
@@ -344,9 +346,9 @@
         <ol>
           <li><b>Images</b>: the photos and their exposure groups (by ISO, shutter speed and aperture, or by folder). <b>RAW calibration</b> (optional): darks, bias and flats.</li>
           <li><b>Alignment</b>: each photo of a group on the Moon or on the corona. Refining and checking the alignment corrects what moved and sets aside what doesn't fit (into «_descartadas»). Then a review with the «Difference» of each photo, to remove any you want.</li>
-          <li><b>Average per exposure</b>: the photos of each exposure combined into one, with less noise and a single sharp Moon (no ghosts on its edge).</li>
+          <li><b>Average per exposure</b>: the photos of each exposure combined into one, with less noise, a single sharp Moon (no ghosts on its edge) and, with five photos or more, no hot pixels, cosmic rays or satellites.</li>
           <li><b>Align exposures</b>: the exposures with each other, from the shortest to the longest.</li>
-          <li><b>HDR stacking</b>: everything in a 32-bit HDR, without the saturated parts of each photo and with the edges cropped.</li>
+          <li><b>HDR stacking</b>: everything in a 32-bit HDR, without the saturated parts of each photo and with the edges cropped; each exposure is weighted by its noise. If the atmosphere flattened the Moon (with the Sun low), the HDR comes out with a round Moon.</li>
         </ol>
       </div>
     </div>
@@ -362,18 +364,22 @@
           <li><b>Enhancement strength</b>: how much of the enhancement passes is applied, like the opacity of a layer. If you see grain or «scales» at full size, lower it or choose a lower enhancement.</li>
           <li><b>Brightness</b>: that of the corona at 1.3-1.5 lunar radii, in L* (0-100). <b>Inner brightness</b>: that of the corona next to the Moon, less and less up to 2 radii (lower = darker, if it looks burned out).</li>
           <li><b>Outer corona</b>: how much the image is stretched before the enhancement. More = more distant corona (and more noise in the sky).</li>
-          <li><b>Fine detail</b>: the fine filaments of the whole corona (MGN filter). 0 = none.</li>
-          <li><b>Structure (FNRGF)</b>: rays with the same contrast from inside to outside.</li>
-          <li><b>Inner corona</b>: protects the corona next to the Moon from the filters (if it looks burned or with dark dots there).</li>
-          <li><b>Corona color</b>: how much of the real color of your RAW (a RAW of the session next to the HDR is needed); 0 = neutral corona. <b>Blue sky</b>: the blue of eclipse photos. <b>Darker sky</b>: the black point.</li>
-          <li><b>Moon</b>: the gray of the disc («as is» = as it comes out of the enhancement). <b>Earthshine</b>: the Moon's maria. <b>Prominences</b>: the exposure of the chromosphere.</li>
+          <li><b>Fine detail</b>: the fine filaments of the whole corona. 0 = none.</li>
+          <li><b>Structure (FNRGF)</b>: rays and plumes with the same contrast from inside to outside.</li>
+          <li><b>Inner corona</b>: protects the corona next to the Moon from the fine detail and the FNRGF, if it looks burned or has dark dots there. It starts at 0.</li>
+          <li><b>Separate from the sky</b>: the filters keep only what is radial (plumes and rays) and leave out the sky noise, which has no direction. Use it to bring out more detail without grain; next to the Moon it does nothing.</li>
+          <li><b>Sky kept</b>: the app measures the sky light (its level and its gradient) and subtracts it before stretching; this is how much of it is kept. Less = the outer corona stands out more and the distant sky gets darker.</li>
+          <li><b>Corona color</b>: how much of the real color of your RAW; 0 = neutral corona. <b>Blue sky</b>: the blue of eclipse photos. <b>Darker sky</b>: the black point.</li>
+          <li><b>Moon</b>: the gray of the disc. <b>Earthshine</b>: the Moon's maria. Below it, where it comes from: <span class="ui">Choose photos…</span>, <span class="ui">Open file…</span> (a layer stacked earlier) or <span class="ui">From the HDR</span>.</li>
+          <li><b>Prominences</b>: the exposure of the chromosphere from the fast photos. <b>Prominence detail</b>: their texture and clarity. <b>Intense red</b>: from light pink to red, with its veins. <b>Enhance prominences</b>: the ones in the HDR itself, with their texture and color and never burned out.</li>
           <li><b>Stars</b> <span class="beta">beta</span>: when you move it, the app finds the stars in the HDR, removes them from the result together with the dark ring the filters leave around them (and the hot pixels too) and puts them back clean with that brightness. <b>How many</b>: from the brightest to the faintest. <span class="ui">Remove the stars</span>: for a clean sky, it removes almost all of them, the faint ones too, without putting any back. <span class="ui">Save star mask…</span> saves their mask for other programs.</li>
         </ul>
-        <p><span class="ui">Run the process</span> does the whole enhancement and saves the result. If afterwards you only change something of the final result (brightness, sky, Moon, chromosphere or stars), only that step is redone, in seconds. <span class="ui">Recommended values</span> goes back to the starting values.</p>
+        <p><span class="ui">Run the process</span> does the whole enhancement and saves the result. If afterwards you only change something of the final result (brightness, sky, Moon, chromosphere or stars), only that step is redone, in seconds. When it finishes, <span class="ui">Save…</span> tells you where it is and has <span class="ui">Save a copy…</span> (16-bit TIFF, PNG or JPEG), <span class="ui">For social media…</span> and <span class="ui">Open the folder</span>. With Premium+, next to <span class="ui">Run the process</span> there is <span class="ui">Open in Photoshop with layers</span> (section 10). <span class="ui">Recommended values</span> goes back to the starting values.</p>
       </div>
       <figure><img src="../../img/tutorial/en_estilos.jpg" alt="Simple mode: «Choose the enhancement», with the color (neutral corona or original color) and high, medium or low enhancement, and the eclipse preview on the right" loading="lazy" width="1600" height="950"><figcaption>Simple mode: color and enhancement</figcaption></figure>
       <figure><img src="../../img/tutorial/en_sencillo.jpg" alt="Simple mode: corona and color sliders, with the eclipse preview on the right" loading="lazy" width="1600" height="950"><figcaption>Simple mode: corona and color</figcaption></figure>
       <figure><img src="../../img/tutorial/en_sencillo_abajo.jpg" alt="Simple mode further down: Moon, earthshine, prominences and stars (beta)" loading="lazy" width="1600" height="950"><figcaption>Simple mode: Moon, chromosphere and stars</figcaption></figure>
+      <figure><img src="../../img/tutorial/en_guardar.jpg" alt="When the process finishes, the Save window: where the result is, Save a copy, For social media and Open the folder" loading="lazy" width="1600" height="950"><figcaption>When it finishes: Save…</figcaption></figure>
     </div>
   </section>
 
@@ -386,6 +392,7 @@
           <li><b>Quality</b>: from Fast (500 px) to Maximum (2200 px). What you see is calculated with the same functions as the result; at small sizes, the finest detail is approximate.</li>
           <li><span class="ui">See the effect of this tab</span>: turn it off to compare with the previous image. <span class="ui">Show mask</span>: only what the filter adds.</li>
           <li><span class="ui">Zoom</span>: the image at full size, with zoom. That's where to judge the fine detail and the stars.</li>
+          <li><span class="ui">Stretched view</span>: just for looking, it stretches what is shown so you can see the dark parts (the sky, the outer corona, the noise). It doesn't change anything that is saved. <span class="ui">Show radii</span> (in the passes tab): draws where 1, 1.5, 2… lunar radii are, to choose where each pass starts.</li>
           <li><span class="ui">Mark the Moon</span>: if the app doesn't find the Moon well (burned Moon, unusual photos), drag a circle over it.</li>
           <li><span class="ui">Save the current image</span>: in 64, 32 or 16 bits, or as JPEG/PNG.</li>
         </ul>
@@ -401,14 +408,14 @@
         <p>With <span class="ui">Advanced mode</span> (Premium+), each filter has its own tab. In each one, the button at the bottom applies the filter and the resulting image becomes the current one; <span class="ui">Undo</span> goes back and <span class="ui">Project → Restore only this tab</span> restores its starting values.</p>
         <ul>
           <li><b>6. Color</b>: neutral corona or the real color of your RAW.</li>
-          <li><b>7. Pre-stretch</b>: how much the image is stretched and the sky gradient that is subtracted.</li>
-          <li><b>MGN</b>: the multiscale detail (MGN, WOW or NAFE), its amount, the noise floor, the color noise and the grain of the distant sky; the blend with your image and the inner corona.</li>
-          <li><b>Multiscale Unsharp Mask</b>: the enhancement passes, each with its radial and tangential radius and its amount.</li>
-          <li><b>FNRGF</b>: the radial normalization (NRGF or RHEF), with its contrast and its color.</li>
+          <li><b>7. Pre-stretch</b>: how much the image is stretched and the sky light subtracted first: by default, «Measured sky (level and gradient)», with <span class="ui">Sky kept</span>.</li>
+          <li><b>MGN</b>: the multiscale detail (MGN, WOW or NAFE), its amount, the noise floor, the color noise and the grain of the distant sky; the blend with your image and the «Inner corona» box: protect next to the Moon, separate from the sky and protect the prominences.</li>
+          <li><b>Multiscale Unsharp Mask</b>: the enhancement passes, each with its radial and tangential radius, its amount and where it starts (<span class="ui">From (R)</span>, in lunar radii), and their own protection next to the Moon.</li>
+          <li><b>FNRGF</b>: the radial normalization (RHEF by default, or NRGF) on the already enhanced image: sharp plumes, with no concentric circles.</li>
           <li><b>Final result</b>: the next section.</li>
         </ul>
       </div>
-      <figure><img src="../../img/tutorial/en_mgn.jpg" alt="The MGN tab in Advanced mode: WOW method, amount of detail, noise floor, blend and inner corona" loading="lazy" width="1600" height="950"><figcaption>Advanced mode: the MGN tab</figcaption></figure>
+      <figure><img src="../../img/tutorial/en_mgn.jpg" alt="The MGN tab in Advanced mode: method, amount of detail, noise floor, blend and inner corona" loading="lazy" width="1600" height="950"><figcaption>Advanced mode: the MGN tab</figcaption></figure>
     </div>
   </section>
 
@@ -418,15 +425,15 @@
       <h2>Final result: Moon, chromosphere and stars</h2>
       <div class="texto">
         <ul>
-          <li><b>Brightness</b>: automatic (the L* you want for the corona) or a manual amount.</li>
+          <li><b>Brightness</b>: automatic (the L* you want for the corona) or a manual amount, and that of the inner corona. In its options, the sky light can also be subtracted here (off by default).</li>
           <li><b>Sky color</b>: the blue and its hue.</li>
-          <li><b>Moon</b>: its gray or «as is»; the <b>earthshine</b> and where it comes from: your long photos (<span class="ui">Choose photos…</span>, from any folder) or the HDR itself (<span class="ui">From the HDR</span>, only if the maria really show).</li>
-          <li><b>Chromosphere and prominences</b>: the fast photos are stacked separately, erasing the Moon from each one, and added at the end, sharp and with a single Moon. <span class="ui">Exposure</span> makes them brighter or darker.</li>
+          <li><b>Moon</b>: its gray or «as is»; the <b>earthshine</b> and where it comes from: your long photos (<span class="ui">Choose photos…</span>, from any folder) or the HDR itself (<span class="ui">From the HDR</span>, best if the maria really show).</li>
+          <li><b>Chromosphere and prominences</b>: the fast photos are stacked separately, erasing the Moon from each one, and added at the end, sharp and with a single Moon. <span class="ui">Exposure</span> makes them brighter or darker, <span class="ui">Intense red</span> gives them their color with the veins, and <span class="ui">Texture</span> and <span class="ui">Clarity</span> their detail. <span class="ui">Enhance prominences</span>: the ones in the HDR itself, which the filters tone down, come back with their texture and color.</li>
           <li><b>Stars</b> <span class="beta">beta</span>: three modes. <span class="ui">As is</span>: as they come out of the enhancement. <span class="ui">Clean</span>: removes them with the dark ring the filters leave around them and puts them back clean, with <span class="ui">How many</span> and <span class="ui">Brightness</span>. <span class="ui">Remove them</span>: a clean sky, without putting any back (it also removes the faint and misshapen ones; whatever can't be told apart from the corona stays). Also <span class="ui">Save mask…</span> (a 16-bit TIFF the size of the result; white = star with its halo) and <span class="ui">Search again</span>. The hot pixels left in the stack (red or blue dots) are removed too.</li>
-          <li><b>Save</b>: the input image, the folder and the name; <span class="ui">Export PNG/JPEG for sharing</span>.</li>
+          <li><b>Save</b>: the input image, the folder and the name (it never overwrites an earlier result: it adds «_1»); <span class="ui">Export PNG/JPEG for sharing</span>, <span class="ui">For social media…</span> and <span class="ui">Open in Photoshop with layers</span>.</li>
         </ul>
       </div>
-      <figure><img src="../../img/tutorial/en_resultado.jpg" alt="The Final result tab: earthshine, chromosphere and prominences, and the Stars (beta) box" loading="lazy" width="1600" height="950"><figcaption>Final result: Moon, chromosphere and stars</figcaption></figure>
+      <figure><img src="../../img/tutorial/en_resultado.jpg" alt="The Final result tab: the Moon with its earthshine, chromosphere and prominences with exposure, intense red, texture and clarity, and Enhance prominences" loading="lazy" width="1600" height="950"><figcaption>Final result: Moon and chromosphere</figcaption></figure>
     </div>
   </section>
 
@@ -436,10 +443,29 @@
       <h2>Files, projects and presets</h2>
       <div class="texto">
         <ul>
-          <li><b>06_final_16bit.tiff</b>: the one to open in Photoshop, Lightroom, Affinity or GIMP (with an sRGB profile). <b>06_final.tiff</b> is the app's 64-bit one; with «All intermediate files» a linear 32-bit copy is also saved.</li>
+          <li><b>06_final_16bit.tiff</b>: the one to open in Photoshop, Lightroom, Affinity or GIMP (with an sRGB profile). With «Final result only» it is the only thing left in the folder, next to the HDR and the project; with «All intermediate files», also every step, the app's 64-bit one and a linear 32-bit copy.</li>
+          <li><b>For social media</b> (from Premium): <span class="ui">For social media…</span> crops the result to 1:1, 4:5, 9:16 and 16:9 with the Moon in the center and the size you want, as JPEG.</li>
+          <li><b>The HDR as FITS</b> (from Premium): <span class="ui">Project → Export the HDR to FITS (linear, 32 bits)…</span>, to carry on in PixInsight or Siril.</li>
           <li><b>Projects</b>: <span class="ui">Project → Save project…</span> saves all the settings and which files it uses; <span class="ui">Open project…</span> brings it back (also from Home, among the recent ones).</li>
           <li><b>Presets</b> (Premium+): <span class="ui">Presets → Save preset…</span> saves your enhancement settings in a .json file you can share; <span class="ui">Open preset from a file…</span> and <span class="ui">Manage presets…</span>.</li>
           <li><span class="ui">Reset</span> takes everything back to the initial HDR; <span class="ui">New project</span> starts from scratch; <span class="ui">Project → Free up working space…</span> deletes old internal folders.</li>
+        </ul>
+      </div>
+      <figure><img src="../../img/tutorial/en_redes.jpg" alt="The Export for social media window: the 1:1, 4:5, 9:16 and 16:9 crops over the result and the size of the Moon" loading="lazy" width="1600" height="950"><figcaption>For social media</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="paso" id="photoshop">
+    <div class="envoltura">
+      <p class="num">10</p>
+      <h2>Photoshop: layers and panel</h2>
+      <div class="texto">
+        <p>With Premium+, Easy Corona gives you the result in Photoshop in layers and has a panel to work without leaving Photoshop (2023 or later).</p>
+        <ul>
+          <li><span class="ui">Open in Photoshop with layers</span> (next to <span class="ui">Run the process</span> and in «Final result»): a PSD next to the result with the same layers the app applied. The stretched base; the fine detail, each pass and the FNRGF in «Linear Light» (their opacity is their strength); and the chromosphere, the earthshine and the stars with their masks, so you can retouch them with the brush. The combined image is the app's result. It also has channels for the Moon, the enhanced prominences and the chromosphere, to make selections.</li>
+          <li><b>Install the panel</b>: in the app, <span class="ui">Project → Install the Photoshop panel (Premium+)…</span>; open Photoshop again and you'll find it under <span class="ui">Plugins → Easy Corona</span>. The panel works with the app open (<span class="ui">Open Easy Corona</span> opens it), and the app's messages show up in the panel too.</li>
+          <li><b>«Corona» tab</b>: Simple mode inside Photoshop: choose the HDR or create it from your photos, the color and the enhancement, the sliders with their preview, and <span class="ui">Run</span>. The HDR you create opens in Photoshop already stretched, and <span class="ui">Run</span> puts the Easy Corona layers on top, in the «Easy Corona» group. If you run it again, it replaces that group and leaves your own layers alone.</li>
+          <li><b>«This image» tab</b>: the app's filters on the image you have open, each with its method and its settings, as in Advanced mode: <b>Color</b> and <b>Stretch</b> (on the HDR the app stretches), <b>Fine detail</b> (MGN, WOW or NAFE), <b>Passes</b> (High, Medium, Low or your table) and <b>FNRGF</b> (RHEF or NRGF). <span class="ui">Preview</span> shows a quick preview first and then the exact one; <span class="ui">Apply</span> puts each one on its own layer.</li>
         </ul>
       </div>
     </div>
@@ -447,30 +473,31 @@
 
   <section class="paso" id="mas">
     <div class="envoltura">
-      <p class="num">10</p>
+      <p class="num">11</p>
       <h2>Practice photos, language and license</h2>
       <div class="texto">
         <ul>
           <li><b>Practice photos</b> (Home or <span class="ui">Help → Practice photos…</span>): zu2pic's RAW photos of the August 12, 2026 eclipse, or their ready-made HDR. Only Easy Corona opens them, and whatever you save with them carries the «© zu2pic» watermark.</li>
           <li><b>New version notices</b>: in the free version, <span class="ui">Help → New version notices…</span> signs you up (or off) to get an email when a new version comes out.</li>
-          <li><b>License</b>: when you buy, you get the key by email; paste it in <span class="ui">License → Activate license…</span>. No internet needed: the key is checked on your computer.</li>
+          <li><b>License</b>: when you buy, you get the key by email; paste it in <span class="ui">License → Activate license…</span>. The first time it needs internet; after that it works offline. To move it to another computer, on this one: <span class="ui">License → Deactivate on this computer…</span></li>
         </ul>
       </div>
-      <figure class="pequena"><img src="../../img/tutorial/en_practica.jpg" alt="The Practice photos window: RAW photos and a ready-made HDR, with Download and Use" loading="lazy" width="636" height="378"><figcaption>Practice photos</figcaption></figure>
+      <figure class="pequena"><img src="../../img/tutorial/en_practica.jpg" alt="The Practice photos window: RAW photos and a ready-made HDR, with Download and Use" loading="lazy" width="622" height="396"><figcaption>Practice photos</figcaption></figure>
     </div>
   </section>
 
   <section class="paso" id="consejos">
     <div class="envoltura">
-      <p class="num">11</p>
+      <p class="num">12</p>
       <h2>Tips</h2>
       <div class="texto">
         <ul>
           <li>Always judge the result at full size (<span class="ui">Zoom</span>): if you see «scales» or grain, lower <b>Enhancement strength</b> or <b>Fine detail</b>, or choose a lower enhancement.</li>
+          <li>If the sky fills with grain when you bring out more detail, raise <b>Separate from the sky</b>.</li>
           <li>If your HDR was made with a version before 1.5, create it again from your photos: it comes out with much less noise far from the Sun.</li>
           <li>If the area next to the Moon looks burned or has dark dots, raise <b>Inner corona</b>.</li>
           <li>If the Moon is misplaced or shows a ring, use <span class="ui">Mark the Moon</span>.</li>
-          <li>To retouch in another program, use the <b>16-bit TIFF</b>: the 32-bit one is linear and many programs treat it as HDR.</li>
+          <li>To retouch in another program, use the <b>16-bit TIFF</b>: the 32-bit one is linear and many programs treat it as HDR. In Photoshop, better <span class="ui">Open in Photoshop with layers</span>.</li>
           <li>Stars are a feature in testing <span class="beta">beta</span>: check them at full size and, if some don't convince you, lower <b>How many</b> or remove them.</li>
           <li>Questions or a bug? Write to <span class="correo">zu3run@gmail.com</span> with the «registro.txt» file from the EasyCorona folder of your user account.</li>
         </ul>

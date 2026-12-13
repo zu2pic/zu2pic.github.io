@@ -1,22 +1,32 @@
 {
-  "version": "1.5",
-  "fecha": "2026-11-03",
+  "version": "1.7.1",
+  "fecha": "2026-12-13",
   "novedades": {
     "es": [
-      "Mucho menos ruido en el HDR. Al apilar, cada exposición cuenta ahora según el ruido que trae, y las cortas ya no añaden grano lejos del Sol: con las mismas fotos y el mismo realce, la corona exterior tiene entre 2 y 12 veces menos grano.",
-      "Color original mejorado. El color de tus RAW llega ahora hasta el resultado final: antes se perdía por el camino y el cielo azul lo tapaba.",
-      "Elige el realce. En el modo sencillo, «Elige el realce» tiene el color y el realce: Alto, Medio o Bajo, los mismos pases con menos intensidad para fotos con más ruido.",
-      "Nuevos valores de partida. Más corona exterior, detalle fino MGN, pases tangenciales, cielo azul y Luna gris: con «Ejecutar el proceso» ya sale un resultado completo.",
-      "Sin bandas en los bordes. Las fotos de una misma exposición no cubren todas lo mismo, y hacia el borde quedaban líneas en forma de marco.",
-      "Deslizadores que responden. Los que no pueden hacer nada se apagan, los que se quedaban cortos llegan más lejos y «Brillo interior» se ve al momento en la vista previa."
+      "Easy Corona en Photoshop (Premium+). Tu resultado con cada filtro en su capa, y un panel para crear el HDR y realzarlo sin salir de Photoshop.",
+      "Más corona con menos ruido. «Cielo medido» resta la luz del cielo antes de estirar, y la corona exterior sale sin su velo.",
+      "Protuberancias que se ven. «Realzar protuberancias» les devuelve la textura y el color que tienen en el HDR.",
+      "FNRGF nuevo. Plumas nítidas, sin círculos concéntricos ni puntitos.",
+      "Fotos FITS, JPG y PNG. Lee también las FITS de las cámaras de astronomía, JPG y PNG.",
+      "Informe de tus fotos. «¿Sirven mis fotos?» te dice si dan para un buen HDR.",
+      "Luna redonda. El HDR sale redondo aunque la atmósfera achatara la Luna.",
+      "Para redes y para PixInsight (desde Premium). Recortes para redes con la Luna en el centro y el HDR en FITS de 32 bits.",
+      "Nuevos valores de partida. Con las mismas fotos el resultado cambia, y tus proyectos guardados se abren con sus ajustes.",
+      "Más rápida y más limpia. Alrededor de un 20 % más rápida, y sin píxeles calientes, rayos cósmicos ni satélites.",
+      "Arreglos. Ya no se para con dos focales sin la focal en el EXIF ni con una sola exposición."
     ],
     "en": [
-      "Much less noise in the HDR. When stacking, each exposure now counts according to its own noise, and the short ones no longer add grain far from the Sun: with the same photos and the same enhancement, the outer corona has 2 to 12 times less grain.",
-      "Better original color. The color of your RAW files now reaches the final result: before, it got lost along the way and the blue sky covered it.",
-      "Choose the enhancement. In simple mode, «Choose the enhancement» has the color and the enhancement: High, Medium or Low, the same passes with less intensity for noisier photos.",
-      "New default values. More outer corona, MGN fine detail, tangential passes, blue sky and gray Moon: «Run the process» already gives a complete result.",
-      "No bands at the edges. The photos of one exposure don't all cover the same area, and near the edge they left frame-like lines.",
-      "Sliders that respond. The ones that can't do anything are turned off, the ones that fell short go further and «Inner brightness» shows up in the preview right away."
+      "Easy Corona in Photoshop (Premium+). Your result with each filter on its own layer, and a panel to make the HDR and enhance it without leaving Photoshop.",
+      "More corona with less noise. «Measured sky» subtracts the sky light before stretching, and the outer corona comes out without its haze.",
+      "Prominences you can see. «Enhance prominences» gives them back the texture and color they have in the HDR.",
+      "New FNRGF. Sharp plumes, with no concentric circles or specks.",
+      "FITS, JPG and PNG photos. It also reads FITS files from astronomy cameras, JPG and PNG.",
+      "A report on your photos. «Are my photos good?» tells you whether they are enough for a good HDR.",
+      "Round Moon. The HDR comes out round even if the atmosphere flattened the Moon.",
+      "For social media and PixInsight (from Premium). Crops for social media with the Moon in the center, and the HDR as a 32-bit FITS.",
+      "New default values. With the same photos the result changes, and your saved projects open with their own settings.",
+      "Faster and cleaner. About 20% faster, and without hot pixels, cosmic rays or satellites.",
+      "Fixes. It no longer stops with two focal lengths without the focal length in the EXIF, or with a single exposure."
     ]
   },
   "pagina": {
@@ -25,19 +35,19 @@
   },
   "descargas": {
     "windows": {
-      "url": "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.5/EasyCorona_Instalador_1.5.exe",
-      "sha256": "cef3b15115d104b970342f8f5bc18f7aac6182c9a40f41c5bd5b5c630d722573",
-      "bytes": 125000536
+      "url": "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_Instalador_1.7.1.exe",
+      "sha256": "c07361414a879d14449b0acc5466b91d5fabd819cf006fa1536083f030862e56",
+      "bytes": 125796556
     },
     "mac_arm64": {
-      "url": "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.5/EasyCorona_1.5_mac_arm64.dmg",
-      "sha256": "a807cb63b7369e88912172f74ccf066bf0be9910bd47ebce7cbf24153877e84e",
-      "bytes": 183025629
+      "url": "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_1.7.1_mac_arm64.dmg",
+      "sha256": "4121ba0df14bfefdd20424da11cadc3bf752b97ecda96a95b2f34f4b9e71776a",
+      "bytes": 182483493
     },
     "mac_x86_64": {
-      "url": "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.5/EasyCorona_1.5_mac_x86_64.dmg",
-      "sha256": "277d88298532e863118385ed7f9765dd7f1fb17271a66055b41bad904627d107",
-      "bytes": 186243235
+      "url": "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_1.7.1_mac_x86_64.dmg",
+      "sha256": "90f8a9111677384f2d12a021e310bc9203275370063df4e2081d5bfe78cd460c",
+      "bytes": 187782286
     }
   }
 }

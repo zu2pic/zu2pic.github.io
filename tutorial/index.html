@@ -280,6 +280,7 @@
       <li><a href="#avanzado">El modo avanzado</a></li>
       <li><a href="#resultado">Resultado final: Luna, cromosfera y estrellas</a></li>
       <li><a href="#guardar">Archivos, proyectos y presets</a></li>
+      <li><a href="#photoshop">Photoshop: capas y panel</a></li>
       <li><a href="#mas">Fotos de práctica, idioma y licencia</a></li>
       <li><a href="#consejos">Consejos</a></li>
     </ol>
@@ -290,11 +291,11 @@
       <p class="num">1</p>
       <h2>Antes de empezar</h2>
       <div class="texto">
-        <p><b>Las fotos.</b> La serie de exposiciones de la totalidad, en RAW (Canon, Nikon, Sony, Fujifilm, Panasonic, Olympus, Pentax, DNG) o en TIFF. Cuantas más exposiciones distintas, más corona: las cortas guardan las protuberancias y el borde de la Luna, y las largas las serpentinas lejanas y la luz cenicienta. Varias fotos de cada exposición reducen el ruido.</p>
+        <p><b>Las fotos.</b> La serie de exposiciones de la totalidad, mejor en RAW (Canon, Nikon, Sony, Fujifilm, Panasonic, Olympus, Pentax, DNG). También valen FITS de las cámaras de astronomía, TIFF y, si no tienes otra cosa, JPG o PNG. Cuantas más exposiciones distintas, más corona: las cortas guardan las protuberancias y el borde de la Luna, y las largas las serpentinas lejanas y la luz cenicienta. Varias fotos de cada exposición reducen el ruido, y con cinco o más se quitan también los píxeles calientes, los rayos cósmicos y los satélites.</p>
         <p><b>Opcional:</b> darks, bias (offset) y flats para la calibración. Para la cromosfera y la luz cenicienta valen las mismas fotos de la serie.</p>
-        <p><b>Instalar.</b> En Windows, el instalador. En Mac, abre el .dmg y arrastra Easy Corona a Aplicaciones; la primera vez, <span class="ui">Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente</span>.</p>
+        <p><b>Instalar.</b> En Windows, el instalador. En Mac, abre el .dmg y arrastra Easy Corona a Aplicaciones; la primera vez, <span class="ui">Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente</span>. Las versiones nuevas te las avisa la propia app al abrirla.</p>
         <p><b>Idioma y letra.</b> La app se abre en el idioma de tu ordenador (español o inglés). Se cambia en <span class="ui">Ver → Idioma · Language</span>, y el tamaño de la letra en <span class="ui">Ver → Tamaño del texto</span>; los dos se aplican al volver a abrirla.</p>
-        <p><b>Versiones.</b> La gratuita lo hace todo, a 1200 px y con marca de agua, para que veas tu corona. Premium guarda a tamaño completo con el modo sencillo. Premium+ añade el modo avanzado y los presets.</p>
+        <p><b>Versiones.</b> La gratuita lo hace todo, a 1200 px y con marca de agua, para que veas tu corona. Premium guarda a tamaño completo con el modo sencillo, recorta para redes y exporta el HDR en FITS. Premium+ añade el modo avanzado, los presets y Photoshop: el resultado por capas y el panel de Easy Corona.</p>
       </div>
     </div>
   </section>
@@ -308,7 +309,7 @@
           <li><b>Crear HDR</b>: a partir de tus fotos sueltas.</li>
           <li><b>Ya tengo un HDR</b>: si ya lo apilaste (con Easy Corona o con otro programa), pasas directo a realzar la corona.</li>
           <li><b>Abrir un proyecto guardado…</b> y, debajo, los recientes.</li>
-          <li><b>Fotos de práctica</b>: un eclipse de verdad para aprender antes de usar las tuyas (ver el apartado 10).</li>
+          <li><b>Fotos de práctica</b>: un eclipse de verdad para aprender antes de usar las tuyas (ver el apartado 11).</li>
         </ul>
       </div>
       <figure><img src="../img/tutorial/es_inicio.jpg" alt="Inicio de Easy Corona: botones Crear HDR y Ya tengo un HDR, abrir un proyecto y fotos de práctica" loading="lazy" width="1600" height="950"><figcaption>Inicio</figcaption></figure>
@@ -322,17 +323,18 @@
       <div class="texto">
         <p>En <span class="ui">Crear HDR</span> → <span class="ui">Crear HDR automático</span>:</p>
         <ol>
-          <li><b>Tus fotos del eclipse</b>: <span class="ui">Añadir fotos…</span> o <span class="ui">Añadir una carpeta…</span> (suman, de varias carpetas). La app lee la exposición de cada foto y las agrupa. Las subcarpetas Dark, Bias u Offset y Flat se reconocen como calibración, y «Cromosfera» y «Cenicienta» como fotos de esas capas.</li>
-          <li><b>Fotos de calibración</b> (opcional): las carpetas de darks, bias y flats, y la casilla para aplicarlas al leer los RAW.</li>
+          <li><b>Tus fotos del eclipse</b>: <span class="ui">Añadir fotos…</span> o <span class="ui">Añadir una carpeta…</span> (suman, de varias carpetas). La app lee la exposición de cada foto y las agrupa. Las subcarpetas Dark, Bias u Offset y Flat se reconocen como calibración, y «Cromosfera» y «Cenicienta» como fotos de esas capas. Si alguna foto tiene el Sol a la vista (fases parciales, perlas, el anillo de diamante) o es negra, la app te propone apartarla: no debe entrar en el HDR.</li>
           <li><b>Luna y cromosfera</b>: con las mismas fotos, qué exposiciones se usan para la cromosfera (las más rápidas) y para la luz cenicienta (las más largas). La app propone una elección mirando una foto de cada exposición.</li>
+          <li><b>Fotos de calibración</b> (opcional): las carpetas de darks, bias y flats, y la casilla para aplicarlas al leer los RAW.</li>
           <li><b>Carpeta de destino</b>: donde se guardan el HDR y el resultado final.</li>
           <li><b>Guardar resultados</b>: <span class="ui">Solo el resultado final</span> (los pasos intermedios van a una carpeta interna y se borran) o <span class="ui">Todos los intermedios</span>.</li>
-          <li>Con <span class="ui">Al terminar, realzar la corona hasta el resultado final</span>, la app sigue sola hasta la imagen final.</li>
         </ol>
-        <p>Pulsa <span class="ui">Crear el HDR</span>. Según cuántas fotos haya, tarda de unos minutos a una hora: la barra de abajo y el título de la ventana dicen el paso y el porcentaje, y se puede cancelar.</p>
-        <p class="nota"><b>Dos focales</b> <span class="beta">beta</span>: si mezclas fotos de dos objetivos (por ejemplo, 600 y 300 mm), la app hace un HDR de cada focal y los une: el detalle del largo dentro del campo del corto.</p>
+        <p><span class="ui">¿Sirven mis fotos?</span> te dice antes de empezar si dan para un buen HDR: el rango entre la exposición más corta y la más larga, los saltos grandes entre una y otra, las exposiciones con una sola foto, la cámara y la hora de la serie. Al terminar, el mismo informe, con lo que pasó al alinear y la nitidez del borde de la Luna, se guarda junto al HDR («….informe.txt») y está en <span class="ui">Ayuda → Informe de las fotos y del HDR…</span>.</p>
+        <p>Pulsa <span class="ui">Crear el HDR</span>. Según cuántas fotos haya, tarda de unos minutos a una hora: la barra de abajo y el título de la ventana dicen el paso y el porcentaje, y se puede cancelar. Al terminar, la app pasa a la <span class="ui">Automatización</span> con el HDR, lista para realzarlo.</p>
+        <p class="nota"><b>Dos focales</b> <span class="beta">beta</span>: si mezclas fotos de dos focales (por ejemplo, 600 y 300 mm), la app hace un HDR de cada focal y los une: el detalle del largo dentro del campo del corto.</p>
       </div>
-      <figure><img src="../img/tutorial/es_crear_auto.jpg" alt="Página Crear HDR automático: fotos del eclipse, fotos de calibración, carpeta de destino y botón Crear el HDR" loading="lazy" width="1600" height="950"><figcaption>Crear HDR automático</figcaption></figure>
+      <figure><img src="../img/tutorial/es_crear_auto.jpg" alt="Página Crear HDR automático: fotos del eclipse, Luna y cromosfera, fotos de calibración, carpeta de destino y botón Crear el HDR" loading="lazy" width="1600" height="950"><figcaption>Crear HDR automático</figcaption></figure>
+      <figure><img src="../img/tutorial/es_informe.jpg" alt="El informe «¿Sirven mis fotos?»: las exposiciones con sus fotos, el rango, los saltos y los avisos" loading="lazy" width="1600" height="950"><figcaption>¿Sirven mis fotos?</figcaption></figure>
     </div>
   </section>
 
@@ -345,9 +347,9 @@
         <ol>
           <li><b>Imágenes</b>: las fotos y sus grupos de exposición (por ISO, velocidad y diafragma, o por carpetas). <b>Calibración de los RAW</b> (opcional): darks, bias y flats.</li>
           <li><b>Alineación</b>: cada foto de un grupo con la Luna o con la corona. <span class="ui">Afinar y comprobar la alineación</span> corrige lo que se movió y aparta lo que no encaja (a «_descartadas»). Después, una revisión con la «Diferencia» de cada foto, para quitar la que quieras.</li>
-          <li><b>Promedio por exposición</b>: las fotos de cada exposición en una, con menos ruido y con una sola Luna nítida (sin fantasmas en el borde).</li>
+          <li><b>Promedio por exposición</b>: las fotos de cada exposición en una, con menos ruido, con una sola Luna nítida (sin fantasmas en el borde) y, con cinco fotos o más, sin píxeles calientes, rayos cósmicos ni satélites.</li>
           <li><b>Alinear exposiciones</b>: las exposiciones entre sí, de la más corta a la más larga.</li>
-          <li><b>Apilado HDR</b>: todo en un HDR de 32 bits, sin lo saturado de cada foto y con los bordes recortados.</li>
+          <li><b>Apilado HDR</b>: todo en un HDR de 32 bits, sin lo saturado de cada foto y con los bordes recortados; cada exposición pesa según su ruido. Si la atmósfera acható la Luna (con el Sol bajo), el HDR sale con la Luna redonda.</li>
         </ol>
       </div>
     </div>
@@ -363,18 +365,22 @@
           <li><b>Fuerza del realce</b>: cuánto se aplican los pases de realce, como la opacidad de una capa. Si a tamaño real sale grano o «escamas», bájala o elige un realce más bajo.</li>
           <li><b>Brillo</b>: el de la corona a 1,3-1,5 radios lunares, en L* (0-100). <b>Brillo interior</b>: el de la corona junto a la Luna, cada vez menos hasta 2 radios (menos = más oscura, si sale quemada).</li>
           <li><b>Corona exterior</b>: cuánto se estira la imagen antes del realce. Más = más corona lejana (y más ruido en el cielo).</li>
-          <li><b>Detalle fino</b>: los filamentos finos de toda la corona (filtro MGN). 0 = sin ellos.</li>
-          <li><b>Estructura (FNRGF)</b>: rayos con el mismo contraste de dentro a fuera.</li>
-          <li><b>Corona interior</b>: protege la corona junto a la Luna de los filtros (si ahí sale quemado o con puntos oscuros).</li>
-          <li><b>Color de la corona</b>: cuánto del color real de tu RAW (hace falta un RAW de la sesión junto al HDR); 0 = corona neutra. <b>Cielo azul</b>: el azul de las fotos de eclipse. <b>Cielo más oscuro</b>: el punto negro.</li>
-          <li><b>Luna</b>: el gris del disco («tal cual» = como sale del realce). <b>Luz cenicienta</b>: los mares de la Luna. <b>Protuberancias</b>: la exposición de la cromosfera.</li>
+          <li><b>Detalle fino</b>: los filamentos finos de toda la corona. 0 = sin ellos.</li>
+          <li><b>Estructura (FNRGF)</b>: rayos y plumas con el mismo contraste de dentro a fuera.</li>
+          <li><b>Corona interior</b>: protege la corona junto a la Luna del detalle fino y del FNRGF, si ahí sale quemado o con puntos oscuros. De partida, a 0.</li>
+          <li><b>Separar del cielo</b>: los filtros se quedan solo con lo radial (penachos y rayos) y dejan fuera el ruido del cielo, que no tiene dirección. Sirve para sacar más detalle sin grano; junto a la Luna no actúa.</li>
+          <li><b>Cielo que queda</b>: la app mide la luz del cielo (su nivel y su degradado) y la resta antes de estirar; esto es cuánta deja. Menos = la corona exterior destaca más y el cielo lejano queda más oscuro.</li>
+          <li><b>Color de la corona</b>: cuánto del color real de tu RAW; 0 = corona neutra. <b>Cielo azul</b>: el azul de las fotos de eclipse. <b>Cielo más oscuro</b>: el punto negro.</li>
+          <li><b>Luna</b>: el gris del disco. <b>Luz cenicienta</b>: los mares de la Luna. Debajo, de dónde sale: <span class="ui">Elegir fotos…</span>, <span class="ui">Abrir archivo…</span> (una capa apilada antes) o <span class="ui">Del HDR</span>.</li>
+          <li><b>Protuberancias</b>: la exposición de la cromosfera de las fotos rápidas. <b>Detalle protuberancias</b>: su textura y su claridad. <b>Rojo intenso</b>: de rosa claro a rojo, con sus vetas. <b>Realzar protuberancias</b>: las del propio HDR, con su textura y su color y sin quemarse.</li>
           <li><b>Estrellas</b> <span class="beta">beta</span>: al moverlo, la app busca las estrellas en el HDR, las quita del resultado con el anillo oscuro que les dejan los filtros (y también los píxeles calientes) y las vuelve a poner limpias con ese brillo. <b>Cuántas</b>: de las más brillantes a las más débiles. <span class="ui">Quitar las estrellas</span>: para un cielo limpio, las quita casi todas, también las débiles, sin volver a poner ninguna. <span class="ui">Guardar máscara de estrellas…</span> guarda su máscara para otros programas.</li>
         </ul>
-        <p><span class="ui">Ejecutar el proceso</span> hace todo el realce y guarda el resultado. Si después solo cambias algo del resultado final (brillo, cielo, Luna, cromosfera o estrellas), se rehace solo ese paso, en segundos. <span class="ui">Valores recomendados</span> vuelve a los de partida.</p>
+        <p><span class="ui">Ejecutar el proceso</span> hace todo el realce y guarda el resultado. Si después solo cambias algo del resultado final (brillo, cielo, Luna, cromosfera o estrellas), se rehace solo ese paso, en segundos. Al terminar, <span class="ui">Guardar…</span> te dice dónde está y tiene <span class="ui">Guardar una copia…</span> (TIFF de 16 bits, PNG o JPEG), <span class="ui">Para redes…</span> y <span class="ui">Abrir la carpeta</span>. Con Premium+, al lado de <span class="ui">Ejecutar el proceso</span> está <span class="ui">Abrir en Photoshop con capas</span> (apartado 10). <span class="ui">Valores recomendados</span> vuelve a los de partida.</p>
       </div>
       <figure><img src="../img/tutorial/es_estilos.jpg" alt="El modo sencillo: «Elige el realce», con el color (corona neutra o color original) y el realce alto, medio o bajo, y la vista previa del eclipse a la derecha" loading="lazy" width="1600" height="950"><figcaption>Modo sencillo: el color y el realce</figcaption></figure>
       <figure><img src="../img/tutorial/es_sencillo.jpg" alt="El modo sencillo: deslizadores de la corona y del color, con la vista previa del eclipse a la derecha" loading="lazy" width="1600" height="950"><figcaption>Modo sencillo: la corona y el color</figcaption></figure>
       <figure><img src="../img/tutorial/es_sencillo_abajo.jpg" alt="El modo sencillo más abajo: Luna, luz cenicienta, protuberancias y estrellas (beta)" loading="lazy" width="1600" height="950"><figcaption>Modo sencillo: Luna, cromosfera y estrellas</figcaption></figure>
+      <figure><img src="../img/tutorial/es_guardar.jpg" alt="Al terminar el proceso, la ventana Guardar: dónde está el resultado, Guardar una copia, Para redes y Abrir la carpeta" loading="lazy" width="1600" height="950"><figcaption>Al terminar: Guardar…</figcaption></figure>
     </div>
   </section>
 
@@ -387,6 +393,7 @@
           <li><b>Calidad</b>: de Rápida (500 px) a Máxima (2200 px). Lo que ves se calcula con las mismas funciones que el resultado; en pequeño, el detalle más fino es aproximado.</li>
           <li><span class="ui">Ver el efecto de esta pestaña</span>: apágalo para comparar con la imagen de antes. <span class="ui">Ver máscara</span>: solo lo que añade el filtro.</li>
           <li><span class="ui">Ampliar</span>: la imagen a tamaño real, con zoom. Ahí se juzgan el detalle fino y las estrellas.</li>
+          <li><span class="ui">Vista estirada</span>: solo para verla, estira lo que se enseña para ver lo oscuro (el cielo, la corona exterior, el ruido). No cambia nada de lo que se guarda. <span class="ui">Ver radios</span> (en la pestaña de los pases): dibuja dónde están 1, 1,5, 2… radios lunares, para elegir desde dónde actúa cada pase.</li>
           <li><span class="ui">Marcar la Luna</span>: si la app no encuentra bien la Luna (Luna quemada, fotos raras), arrastra un círculo sobre ella.</li>
           <li><span class="ui">Guardar la imagen actual</span>: en 64, 32 o 16 bits, o en JPEG/PNG.</li>
         </ul>
@@ -402,14 +409,14 @@
         <p>Con <span class="ui">Modo avanzado</span> (Premium+), cada filtro tiene su pestaña. En cada una, el botón de abajo aplica el filtro y la imagen que sale pasa a ser la actual; <span class="ui">Deshacer</span> vuelve atrás y <span class="ui">Proyecto → Restablecer solo esta pestaña</span> pone sus valores de partida.</p>
         <ul>
           <li><b>6. Color</b>: corona neutra o el color real de tu RAW.</li>
-          <li><b>7. Estiramiento previo</b>: cuánto se estira la imagen y el degradado del cielo que se resta.</li>
-          <li><b>MGN</b>: el detalle multiescala (MGN, WOW o NAFE), su cantidad, el suelo de ruido, el ruido de color y el grano del cielo lejano; la mezcla con tu imagen y la corona interior.</li>
-          <li><b>Unsharp Mask multiescala</b>: los pases de realce, cada uno con su radio radial y tangencial y su cantidad.</li>
-          <li><b>FNRGF</b>: la normalización por radios (NRGF o RHEF), con su contraste y su color.</li>
+          <li><b>7. Estiramiento previo</b>: cuánto se estira la imagen y la luz del cielo que se resta antes: de serie, «Cielo medido (nivel y degradado)», con <span class="ui">Cielo que queda</span>.</li>
+          <li><b>MGN</b>: el detalle multiescala (MGN, WOW o NAFE), su cantidad, el suelo de ruido, el ruido de color y el grano del cielo lejano; la mezcla con tu imagen y el recuadro «Corona interior»: proteger junto a la Luna, separar del cielo y proteger las protuberancias.</li>
+          <li><b>Unsharp Mask multiescala</b>: los pases de realce, cada uno con su radio radial y tangencial, su cantidad y desde dónde actúa (<span class="ui">Desde (R)</span>, en radios lunares), y su propia protección junto a la Luna.</li>
+          <li><b>FNRGF</b>: la normalización por radios (RHEF de serie, o NRGF) sobre la imagen ya realzada: las plumas nítidas, sin círculos concéntricos.</li>
           <li><b>Resultado final</b>: el siguiente apartado.</li>
         </ul>
       </div>
-      <figure><img src="../img/tutorial/es_mgn.jpg" alt="La pestaña MGN del modo avanzado: método WOW, cantidad de detalle, suelo de ruido, mezcla y corona interior" loading="lazy" width="1600" height="950"><figcaption>Modo avanzado: la pestaña MGN</figcaption></figure>
+      <figure><img src="../img/tutorial/es_mgn.jpg" alt="La pestaña MGN del modo avanzado: método, cantidad de detalle, suelo de ruido, mezcla y corona interior" loading="lazy" width="1600" height="950"><figcaption>Modo avanzado: la pestaña MGN</figcaption></figure>
     </div>
   </section>
 
@@ -419,15 +426,15 @@
       <h2>Resultado final: Luna, cromosfera y estrellas</h2>
       <div class="texto">
         <ul>
-          <li><b>Brillo</b>: automático (el L* que quieras en la corona) o una cantidad a mano.</li>
+          <li><b>Brillo</b>: automático (el L* que quieras en la corona) o una cantidad a mano, y el de la corona interior. En sus opciones, también se puede restar aquí la luz del cielo (de partida, no).</li>
           <li><b>Color del cielo</b>: el azul y su tono.</li>
-          <li><b>Luna</b>: su gris o «tal cual»; la <b>luz cenicienta</b> y de dónde sale: tus fotos largas (<span class="ui">Elegir fotos…</span>, de cualquier carpeta) o el propio HDR (<span class="ui">Del HDR</span>, solo si de verdad se ven los mares).</li>
-          <li><b>Cromosfera y protuberancias</b>: las fotos rápidas se apilan aparte, borrando la Luna de cada una, y se añaden al final, nítidas y con una sola Luna. <span class="ui">Exposición</span> las hace más claras u oscuras.</li>
+          <li><b>Luna</b>: su gris o «tal cual»; la <b>luz cenicienta</b> y de dónde sale: tus fotos largas (<span class="ui">Elegir fotos…</span>, de cualquier carpeta) o el propio HDR (<span class="ui">Del HDR</span>, mejor si de verdad se ven los mares).</li>
+          <li><b>Cromosfera y protuberancias</b>: las fotos rápidas se apilan aparte, borrando la Luna de cada una, y se añaden al final, nítidas y con una sola Luna. <span class="ui">Exposición</span> las hace más claras u oscuras, <span class="ui">Rojo intenso</span> les da su color con las vetas, y <span class="ui">Textura</span> y <span class="ui">Claridad</span>, su detalle. <span class="ui">Realzar protuberancias</span>: las del propio HDR, que los filtros apagan, vuelven con su textura y su color.</li>
           <li><b>Estrellas</b> <span class="beta">beta</span>: tres modos. <span class="ui">Tal cual</span>: como salen del realce. <span class="ui">Limpias</span>: las quita con el anillo oscuro que les dejan los filtros y las vuelve a poner limpias, con <span class="ui">Cuántas</span> y <span class="ui">Brillo</span>. <span class="ui">Quitarlas</span>: un cielo limpio, sin volver a poner ninguna (quita también las débiles y las deformadas; lo que no se distingue de la corona se queda). Además, <span class="ui">Guardar máscara…</span> (un TIFF de 16 bits del tamaño del resultado; blanco = estrella con su halo) y <span class="ui">Buscar otra vez</span>. Los píxeles calientes que quedaron en el apilado (puntos rojos o azules) se quitan también.</li>
-          <li><b>Guardar</b>: la imagen de entrada, la carpeta y el nombre; <span class="ui">Exportar PNG/JPEG para compartir</span>.</li>
+          <li><b>Guardar</b>: la imagen de entrada, la carpeta y el nombre (nunca pisa un resultado anterior: le añade «_1»); <span class="ui">Exportar PNG/JPEG para compartir</span>, <span class="ui">Para redes…</span> y <span class="ui">Abrir en Photoshop con capas</span>.</li>
         </ul>
       </div>
-      <figure><img src="../img/tutorial/es_resultado.jpg" alt="La pestaña Resultado final: luz cenicienta, cromosfera y protuberancias y el recuadro Estrellas (beta)" loading="lazy" width="1600" height="950"><figcaption>Resultado final: Luna, cromosfera y estrellas</figcaption></figure>
+      <figure><img src="../img/tutorial/es_resultado.jpg" alt="La pestaña Resultado final: Luna con su luz cenicienta, cromosfera y protuberancias con exposición, rojo intenso, textura y claridad, y Realzar protuberancias" loading="lazy" width="1600" height="950"><figcaption>Resultado final: Luna y cromosfera</figcaption></figure>
     </div>
   </section>
 
@@ -437,24 +444,45 @@
       <h2>Archivos, proyectos y presets</h2>
       <div class="texto">
         <ul>
-          <li><b>06_final_16bit.tiff</b>: el que se abre en Photoshop, Lightroom, Affinity o GIMP (con perfil sRGB). <b>06_final.tiff</b> es el de 64 bits de la app; con «Todos los intermedios» se guarda también una copia lineal de 32 bits.</li>
+          <li><b>06_final_16bit.tiff</b>: el que se abre en Photoshop, Lightroom, Affinity o GIMP (con perfil sRGB). Con «Solo el resultado final» es lo único que queda en la carpeta, junto al HDR y el proyecto; con «Todos los intermedios», también cada paso, el de 64 bits de la app y una copia lineal de 32 bits.</li>
+          <li><b>Para redes</b> (desde Premium): <span class="ui">Para redes…</span> recorta el resultado en 1:1, 4:5, 9:16 y 16:9 con la Luna en el centro y del tamaño que quieras, en JPEG.</li>
+          <li><b>El HDR en FITS</b> (desde Premium): <span class="ui">Proyecto → Exportar el HDR en FITS (lineal, 32 bits)…</span>, para seguir en PixInsight o Siril.</li>
           <li><b>Proyectos</b>: <span class="ui">Proyecto → Guardar proyecto…</span> guarda todos los ajustes y qué archivos usa; <span class="ui">Abrir proyecto…</span> lo recupera (también desde Inicio, en los recientes).</li>
           <li><b>Presets</b> (Premium+): <span class="ui">Presets → Guardar preset…</span> guarda tus ajustes del realce en un archivo .json que puedes compartir; <span class="ui">Abrir preset desde un archivo…</span> y <span class="ui">Gestionar presets…</span>.</li>
           <li><span class="ui">Reset</span> vuelve todo al HDR inicial; <span class="ui">Nuevo proyecto</span> empieza de cero; <span class="ui">Proyecto → Liberar espacio de trabajo…</span> borra las carpetas internas viejas.</li>
         </ul>
       </div>
+      <figure><img src="../img/tutorial/es_redes.jpg" alt="La ventana Exportar para redes: los recortes 1:1, 4:5, 9:16 y 16:9 sobre el resultado y el tamaño de la Luna" loading="lazy" width="1600" height="950"><figcaption>Para redes</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="paso" id="photoshop">
+    <div class="envoltura">
+      <p class="num">10</p>
+      <h2>Photoshop: capas y panel</h2>
+      <div class="texto">
+        <p>Con Premium+, Easy Corona te deja el resultado en Photoshop por capas y tiene un panel para trabajar sin salir de Photoshop (2023 o posterior).</p>
+        <ul>
+          <li><span class="ui">Abrir en Photoshop con capas</span> (junto a <span class="ui">Ejecutar el proceso</span> y en «Resultado final»): un PSD junto al resultado con las mismas capas que aplicó la app. La base «Estirado»; el detalle fino, cada pase y el FNRGF en «Luz lineal» (su opacidad es su fuerza); y la cromosfera, la luz cenicienta y las estrellas con su máscara, para retocarla con el pincel. La imagen combinada es el resultado de la app. Lleva además los canales «Luna», «Protuberancias realzadas» y «Cromosfera», para hacer selecciones.</li>
+          <li><b>Instalar el panel</b>: en la app, <span class="ui">Proyecto → Instalar el panel de Photoshop (Premium+)…</span>; vuelve a abrir Photoshop y lo tienes en <span class="ui">Plugins → Easy Corona</span>. El panel trabaja con la app abierta (<span class="ui">Abrir Easy Corona</span> la abre), y los mensajes de la app salen también en el panel.</li>
+          <li><b>Pestaña «Corona»</b>: el modo sencillo dentro de Photoshop: elegir el HDR o crearlo con tus fotos, el color y el realce, los deslizadores con su vista previa y <span class="ui">Ejecutar</span>. El HDR que creas se abre en Photoshop ya estirado, y <span class="ui">Ejecutar</span> pone encima las capas de Easy Corona, en el grupo «Easy Corona». Si lo repites, cambia ese grupo y deja tus capas.</li>
+          <li><b>Pestaña «Esta imagen»</b>: los filtros de la app sobre la imagen que tengas abierta, cada uno con su método y sus ajustes, como en el modo avanzado: <b>Color</b> y <b>Estirado</b> (sobre el HDR que estira la app), <b>Detalle fino</b> (MGN, WOW o NAFE), <b>Pases</b> (Alto, Medio, Bajo o tu tabla) y <b>FNRGF</b> (RHEF o NRGF). <span class="ui">Vista previa</span> enseña primero una rápida y luego la exacta; <span class="ui">Aplicar</span> pone cada uno en su capa.</li>
+        </ul>
+      </div>
+      <figure><img src="../img/tutorial/es_photoshop.jpg" alt="Photoshop con el panel de Easy Corona, pestaña Corona, y las capas del resultado en el grupo Easy Corona" loading="lazy" width="1600" height="950"><figcaption>El panel en Photoshop: la pestaña «Corona» y las capas</figcaption></figure>
+      <figure><img src="../img/tutorial/es_photoshop_imagen.jpg" alt="El panel de Easy Corona en Photoshop, pestaña Esta imagen: los módulos de los filtros con su método, sus ajustes, Vista previa y Aplicar" loading="lazy" width="1600" height="950"><figcaption>El panel: la pestaña «Esta imagen»</figcaption></figure>
     </div>
   </section>
 
   <section class="paso" id="mas">
     <div class="envoltura">
-      <p class="num">10</p>
+      <p class="num">11</p>
       <h2>Fotos de práctica, idioma y licencia</h2>
       <div class="texto">
         <ul>
           <li><b>Fotos de práctica</b> (Inicio o <span class="ui">Ayuda → Fotos de práctica…</span>): las fotos RAW del eclipse del 12 de agosto de 2026 de zu2pic o su HDR ya hecho. Solo Easy Corona las abre, y lo que guardes con ellas lleva la marca «© zu2pic».</li>
           <li><b>Avisos de versiones nuevas</b>: con la versión gratuita, <span class="ui">Ayuda → Avisos de versiones nuevas…</span> te apunta (o te da de baja) para recibir un correo cuando salga una versión.</li>
-          <li><b>Licencia</b>: al comprar recibes la clave por correo; pégala en <span class="ui">Licencia → Activar licencia…</span>. Sin conexión a internet: la clave se comprueba en tu ordenador.</li>
+          <li><b>Licencia</b>: al comprar recibes la clave por correo; pégala en <span class="ui">Licencia → Activar licencia…</span>. La primera vez hace falta internet; después funciona sin conexión. Para llevarla a otro ordenador, en este: <span class="ui">Licencia → Desactivar en este ordenador…</span></li>
         </ul>
       </div>
       <figure class="pequena"><img src="../img/tutorial/es_practica.jpg" alt="La ventana Fotos de práctica: fotos RAW y HDR listo, con Descargar y Usar" loading="lazy" width="636" height="378"><figcaption>Fotos de práctica</figcaption></figure>
@@ -463,15 +491,16 @@
 
   <section class="paso" id="consejos">
     <div class="envoltura">
-      <p class="num">11</p>
+      <p class="num">12</p>
       <h2>Consejos</h2>
       <div class="texto">
         <ul>
           <li>Juzga siempre el resultado a tamaño real (<span class="ui">Ampliar</span>): si salen «escamas» o grano, baja <b>Fuerza del realce</b> o <b>Detalle fino</b>, o elige un realce más bajo.</li>
+          <li>Si al sacar más detalle el cielo se llena de grano, sube <b>Separar del cielo</b>.</li>
           <li>Si tu HDR es de una versión anterior a la 1.5, vuelve a crearlo con tus fotos: sale con mucho menos ruido lejos del Sol.</li>
           <li>Si junto a la Luna sale quemado o con puntos oscuros, sube <b>Corona interior</b>.</li>
           <li>Si la Luna sale mal colocada o con un anillo, usa <span class="ui">Marcar la Luna</span>.</li>
-          <li>Para retocar en otro programa, usa el <b>TIFF de 16 bits</b>: el de 32 bits es lineal y muchos programas lo tratan como HDR.</li>
+          <li>Para retocar en otro programa, usa el <b>TIFF de 16 bits</b>: el de 32 bits es lineal y muchos programas lo tratan como HDR. En Photoshop, mejor <span class="ui">Abrir en Photoshop con capas</span>.</li>
           <li>Las estrellas son una función en pruebas <span class="beta">beta</span>: revísalas a tamaño real y, si alguna no te convence, baja <b>Cuántas</b> o quítalas.</li>
           <li>¿Dudas o un fallo? Escribe a <span class="correo">zu3run@gmail.com</span> con el archivo «registro.txt» de la carpeta EasyCorona de tu usuario.</li>
         </ul>

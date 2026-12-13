@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://zu2pic.github.io/actualizar/">
-<title>Easy Corona 1.5 · Actualización</title>
+<title>Easy Corona 1.7.1 · Actualización</title>
 <link rel="icon" type="image/png" href="../img/icono.png">
 <link rel="alternate" hreflang="es" href="https://zu2pic.github.io/actualizar/">
 <link rel="alternate" hreflang="en" href="https://zu2pic.github.io/en/update/">
@@ -212,9 +212,26 @@
   <a class="volver" href="../index.html">← Easy Corona</a>
   <div style="display:grid;gap:12px">
     <p class="etiqueta">Actualización gratuita</p>
-    <h1>Easy Corona 1.5</h1>
+    <h1>Easy Corona 1.7.1</h1>
     <p class="gris">Se instala encima de la versión anterior y conserva tu licencia, tus presets y tus proyectos. Si vienes de una versión anterior, abajo tienes también todo lo que ha salido desde entonces.</p>
   </div>
+
+  <section style="display:grid;gap:14px">
+    <h2>Novedades de la 1.7.1</h2>
+    <ul class="novedades gris">
+      <li><b>Easy Corona en Photoshop (Premium+).</b> Tu resultado con cada filtro en su capa, y un panel para crear el HDR y realzarlo sin salir de Photoshop. «Abrir en Photoshop con capas» pone cada filtro y cada pase en su capa de «Luz lineal», y la cromosfera, la luz cenicienta y las estrellas con su máscara. El panel de Easy Corona (menú Proyecto → Instalar el panel de Photoshop) tiene los mismos deslizadores que el modo sencillo y aplica a la imagen abierta el color, el estirado, el detalle fino, los pases y el FNRGF, cada uno en su capa y con vista previa. Easy Corona tiene que estar abierta. En la versión gratuita y en Premium lo puedes probar en baja calidad (1400 px como mucho) y con marca de agua.</li>
+      <li><b>Más corona con menos ruido.</b> «Cielo medido» resta la luz del cielo antes de estirar, y la corona exterior sale sin su velo. «Cielo que queda» elige cuánto cielo se deja y «Separar del cielo» realza solo el detalle que sigue la dirección de los rayos, no el grano del cielo.</li>
+      <li><b>Protuberancias que se ven.</b> «Realzar protuberancias» les devuelve la textura y el color que tienen en el HDR. Los filtros ya no las apagan, la cromosfera de las fotos rápidas tiene «Textura», «Claridad» y «Rojo intenso», y no pierde las protuberancias saturadas.</li>
+      <li><b>FNRGF nuevo.</b> Plumas nítidas, sin círculos concéntricos ni puntitos. Ahora trabaja sobre la imagen ya realzada y con el método RHEF de serie.</li>
+      <li><b>Fotos FITS, JPG y PNG.</b> Lee también las FITS de las cámaras de astronomía, JPG y PNG. Si una RAW no se puede leer (por ejemplo, de la Nikon Z50 II o los NEF de «Alta eficiencia»), te dice cómo convertirla.</li>
+      <li><b>Informe de tus fotos.</b> «¿Sirven mis fotos?» te dice si dan para un buen HDR. Está en «Crear HDR automático» y en Ayuda: qué exposiciones tienes, cuánto rango cubren, cuáles salen quemadas y lo nítido que queda el borde de la Luna; se guarda también junto a cada HDR. Y al añadir las fotos te propone apartar las de las fases parciales y las de las perlas.</li>
+      <li><b>Luna redonda.</b> El HDR sale redondo aunque la atmósfera achatara la Luna. Con el Sol bajo pasa siempre, y dejaba una banda gris a los lados del borde. Si abres un HDR de antes, te ofrece una copia redonda.</li>
+      <li><b>Para redes y para PixInsight (desde Premium).</b> Recortes para redes con la Luna en el centro y el HDR en FITS de 32 bits. «Para redes…» recorta en 1:1, 4:5, 9:16 o 16:9, y Proyecto → «Exportar el HDR en FITS» lo deja en FITS lineal para PixInsight o Siril. Al terminar, «Guardar…» te enseña dónde está el resultado y guarda copias en TIFF, PNG o JPEG.</li>
+      <li><b>Nuevos valores de partida.</b> Con las mismas fotos el resultado cambia, y tus proyectos guardados se abren con sus ajustes. De serie: cielo medido, pases sin atenuar junto a la Luna, «Corona interior» apagada, protuberancias y cromosfera realzadas y FNRGF con RHEF.</li>
+      <li><b>Más rápida y más limpia.</b> Alrededor de un 20 % más rápida, y sin píxeles calientes, rayos cósmicos ni satélites. Usa menos memoria, y todo eso lo quita al promediar cada exposición. «Crear el HDR» ya solo crea el HDR: el realce lo lanzas tú cuando quieras.</li>
+      <li><b>Arreglos.</b> Ya no se para con dos focales sin la focal en el EXIF ni con una sola exposición. Y con «Solo el resultado final» ya no guarda copias de 32 bits de más.</li>
+    </ul>
+  </section>
 
   <section style="display:grid;gap:14px">
     <h2>Novedades de la 1.5</h2>
@@ -342,7 +359,7 @@
     </div></li>
     <li><div>
       <h2>Ábrela</h2>
-      <p class="gris">Arriba verás «Easy Corona 1.5» y tu versión. La primera vez que la abras, la licencia se activa sola en tu ordenador (hace falta internet). Si saliera la gratuita, ve a <b>Licencia → Activar licencia…</b>: la clave ya aparece puesta. Cualquier problema: <span class="correo">zu3run@gmail.com</span>.</p>
+      <p class="gris">Arriba verás «Easy Corona 1.7.1» y tu versión. La primera vez que la abras, la licencia se activa sola en tu ordenador (hace falta internet). Si saliera la gratuita, ve a <b>Licencia → Activar licencia…</b>: la clave ya aparece puesta. Cualquier problema: <span class="correo">zu3run@gmail.com</span>.</p>
     </div></li>
   </ol>
 </main>
@@ -350,9 +367,9 @@
 <script>
   // Los mismos enlaces de descarga que en la portada.
   const ENLACES = {
-    windows: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.5/EasyCorona_Instalador_1.5.exe",
-    mac_apple: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.5/EasyCorona_1.5_mac_arm64.dmg",
-    mac_intel: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.5/EasyCorona_1.5_mac_x86_64.dmg",
+    windows: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_Instalador_1.7.1.exe",
+    mac_apple: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_1.7.1_mac_arm64.dmg",
+    mac_intel: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_1.7.1_mac_x86_64.dmg",
   };
   document.querySelectorAll("[data-enlace]").forEach((a) => { a.href = ENLACES[a.dataset.enlace]; });
 </script>

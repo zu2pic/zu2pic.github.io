@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://zu2pic.github.io/en/update/">
-<title>Easy Corona 1.5 · Update</title>
+<title>Easy Corona 1.7.1 · Update</title>
 <link rel="icon" type="image/png" href="../../img/icono.png">
 <link rel="alternate" hreflang="es" href="https://zu2pic.github.io/actualizar/">
 <link rel="alternate" hreflang="en" href="https://zu2pic.github.io/en/update/">
@@ -205,9 +205,26 @@
   <a class="volver" href="../index.html">← Easy Corona</a>
   <div style="display:grid;gap:12px">
     <p class="etiqueta">Free update</p>
-    <h1>Easy Corona 1.5</h1>
+    <h1>Easy Corona 1.7.1</h1>
     <p class="gris">It installs over the previous version and keeps your license, your presets and your projects. If you're coming from an older version, below you also have everything released since.</p>
   </div>
+
+  <section style="display:grid;gap:14px">
+    <h2>What's new in 1.7.1</h2>
+    <ul class="novedades gris">
+      <li><b>Easy Corona in Photoshop (Premium+).</b> Your result with each filter on its own layer, and a panel to make the HDR and enhance it without leaving Photoshop. «Open in Photoshop with layers» puts each filter and each pass on its own «Linear Light» layer, and the chromosphere, earthshine and stars with their masks. The Easy Corona panel (Project menu → Install the Photoshop panel) has the same sliders as the simple mode and applies color, stretch, fine detail, passes and FNRGF to the open image, each on its own layer and with a preview. Easy Corona has to be open. In the free version and in Premium you can try it in low quality (1400 px at most) with a watermark.</li>
+      <li><b>More corona with less noise.</b> «Measured sky» subtracts the sky light before stretching, and the outer corona comes out without its haze. «Sky kept» chooses how much sky is left, and «Separate from the sky» enhances only the detail that follows the direction of the rays, not the grain of the sky.</li>
+      <li><b>Prominences you can see.</b> «Enhance prominences» gives them back the texture and color they have in the HDR. The filters no longer dim them, the chromosphere from the fast photos has «Texture», «Clarity» and «Intense red», and it no longer loses saturated prominences.</li>
+      <li><b>New FNRGF.</b> Sharp plumes, with no concentric circles or specks. It now works on the already enhanced image, with the RHEF method by default.</li>
+      <li><b>FITS, JPG and PNG photos.</b> It also reads FITS files from astronomy cameras, JPG and PNG. If a RAW file can't be read (for example, from the Nikon Z50 II or «High efficiency» NEF files), it tells you how to convert it.</li>
+      <li><b>A report on your photos.</b> «Are my photos good?» tells you whether they are enough for a good HDR. It is in «Create HDR automatically» and in Help: which exposures you have, how much range they cover, which ones are burnt out and how sharp the Moon's edge is; it is also saved next to each HDR. And when you add the photos, it offers to set aside those from the partial phases and the beads.</li>
+      <li><b>Round Moon.</b> The HDR comes out round even if the atmosphere flattened the Moon. With the Sun low it always happens, and it left a gray band on the sides of the edge. If you open an older HDR, it offers you a round copy.</li>
+      <li><b>For social media and PixInsight (from Premium).</b> Crops for social media with the Moon in the center, and the HDR as a 32-bit FITS. «For social media…» crops to 1:1, 4:5, 9:16 or 16:9, and Project → «Export the HDR to FITS» saves a linear FITS for PixInsight or Siril. When it finishes, «Save…» shows you where the result is and saves copies as TIFF, PNG or JPEG.</li>
+      <li><b>New default values.</b> With the same photos the result changes, and your saved projects open with their own settings. By default: measured sky, passes without attenuation next to the Moon, «Inner corona» off, prominences and chromosphere enhanced and FNRGF with RHEF.</li>
+      <li><b>Faster and cleaner.</b> About 20% faster, and without hot pixels, cosmic rays or satellites. It uses less memory, and it removes all that when averaging each exposure. «Create the HDR» now only creates the HDR: you start the enhancement whenever you want.</li>
+      <li><b>Fixes.</b> It no longer stops with two focal lengths without the focal length in the EXIF, or with a single exposure. And with «Final result only» it no longer saves extra 32-bit copies.</li>
+    </ul>
+  </section>
 
   <section style="display:grid;gap:14px">
     <h2>What's new in 1.5</h2>
@@ -335,7 +352,7 @@
     </div></li>
     <li><div>
       <h2>Open it</h2>
-      <p class="gris">At the top you'll see “Easy Corona 1.5” and your version. The first time you open it, the license activates by itself on your computer (an internet connection is needed). If the free version showed up, go to <b>License → Activate license…</b>: the key is already filled in. Any problem: <span class="correo">zu3run@gmail.com</span>.</p>
+      <p class="gris">At the top you'll see “Easy Corona 1.7.1” and your version. The first time you open it, the license activates by itself on your computer (an internet connection is needed). If the free version showed up, go to <b>License → Activate license…</b>: the key is already filled in. Any problem: <span class="correo">zu3run@gmail.com</span>.</p>
     </div></li>
   </ol>
 </main>
@@ -343,9 +360,9 @@
 <script>
   // The same download links as on the home page.
   const ENLACES = {
-    windows: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.5/EasyCorona_Instalador_1.5.exe",
-    mac_apple: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.5/EasyCorona_1.5_mac_arm64.dmg",
-    mac_intel: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.5/EasyCorona_1.5_mac_x86_64.dmg",
+    windows: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_Instalador_1.7.1.exe",
+    mac_apple: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_1.7.1_mac_arm64.dmg",
+    mac_intel: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_1.7.1_mac_x86_64.dmg",
   };
   document.querySelectorAll("[data-enlace]").forEach((a) => { a.href = ENLACES[a.dataset.enlace]; });
 </script>
