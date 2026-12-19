@@ -40,14 +40,14 @@
       "bytes": 125796556
     },
     "mac_arm64": {
-      "url": "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_1.7.1_mac_arm64.dmg",
-      "sha256": "4121ba0df14bfefdd20424da11cadc3bf752b97ecda96a95b2f34f4b9e71776a",
-      "bytes": 182483493
+      "url": "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.2/EasyCorona_1.7.2_mac_arm64.dmg",
+      "sha256": "f271a96cea7f0992259acfc73aacabbd91d0771a8393592c5c140e4c2c61df0a",
+      "bytes": 182497839
     },
     "mac_x86_64": {
-      "url": "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_1.7.1_mac_x86_64.dmg",
-      "sha256": "90f8a9111677384f2d12a021e310bc9203275370063df4e2081d5bfe78cd460c",
-      "bytes": 187782286
+      "url": "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.2/EasyCorona_1.7.2_mac_x86_64.dmg",
+      "sha256": "6a070aed300e41144e5f80f018e56913949c94ea42c354e37fa0c466174a5100",
+      "bytes": 187756690
     }
   }
 }
