@@ -420,7 +420,8 @@
   .plan.destacado .sello { position: absolute; top: -13px; left: 26px; background: var(--cobre); color: var(--cobre-tinta); font: 600 0.92rem/1 var(--display); letter-spacing: 0.03em; padding: 6px 12px; border-radius: 999px; }
   .plan h3 { font-size: 1.8rem; }
   .plan .para { color: var(--luna); margin-top: 6px; }
-  .precio { display: flex; align-items: baseline; gap: 8px; }
+  .precio { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .precio small { flex-basis: 100%; color: var(--luna); font-size: 0.95rem; line-height: 1.4; }
   .precio b { font: 600 2.9rem/1 var(--display); font-variant-numeric: tabular-nums; }
   .precio span { color: var(--luna); font-size: 0.98rem; }
   .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; }
@@ -700,7 +701,7 @@
         </article>
         <article class="plan">
           <div><h3>Premium</h3><p class="para">Para sacar tu corona en un clic.</p></div>
-          <p class="precio"><b>19,99 €</b><span>pago único</span></p>
+          <p class="precio"><b>19,99 €</b><span>pago único</span><small>+ impuestos (24,19 € en España con IVA)</small></p>
           <ul>
             <li>Crear el HDR a resolución completa</li>
             <li>Realce automático con el modo sencillo</li>
@@ -708,13 +709,14 @@
             <li>Recortes para redes y el HDR en FITS</li>
             <li class="no">Modo avanzado solo para mirar</li>
             <li class="no">Sin presets</li>
+            <li class="no">Sin Photoshop: el panel, solo de prueba y con marca de agua</li>
           </ul>
           <a class="boton boton-secundario" href="#versiones" data-enlace="premium">Comprar Premium</a>
         </article>
         <article class="plan destacado">
           <p class="sello">La completa</p>
           <div><h3>Premium+</h3><p class="para">Para quien quiere controlar cada paso.</p></div>
-          <p class="precio"><b>49,99 €</b><span>pago único</span></p>
+          <p class="precio"><b>49,99 €</b><span>pago único</span><small>+ impuestos (60,49 € en España con IVA)</small></p>
           <ul>
             <li>Todo lo de Premium</li>
             <li>Modo avanzado completo: MGN, WOW, NAFE, FNRGF, pases de realce, color y Luna</li>
@@ -726,7 +728,7 @@
       </div>
       <p class="aviso-tienda" id="aviso-tienda" role="status"></p>
       <div class="mejora">
-        <p><b>¿Ya tienes Premium?</b> Pasa a Premium+ pagando solo la diferencia: <b>30,00 €</b>. En la app: menú Licencia → Mejorar a Premium+.</p>
+        <p><b>¿Ya tienes Premium?</b> Pasa a Premium+ pagando solo la diferencia: <b>30,00 €</b> + impuestos (36,30 € en España con IVA). En la app: menú Licencia → Mejorar a Premium+.</p>
         <a class="boton boton-secundario" href="mejorar/?desde=premium">Mejorar a Premium+</a>
       </div>
       <p class="condiciones">Una sola app para las tres versiones: se descarga gratis y, al comprar, se activa con la clave que te llega por correo. Licencia para un ordenador, con un año de actualizaciones.</p>

@@ -192,6 +192,7 @@
   .gris { color: var(--gris); }
   .tarjeta { display: grid; gap: 18px; padding: 28px 26px; border: 1px solid var(--cobre); border-radius: 4px; background: var(--cielo-2); }
   .precio { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .precio small { flex-basis: 100%; color: var(--gris); font-size: 0.95rem; line-height: 1.4; }
   .precio b { font: 600 3rem/1 "Barlow Semi Condensed", sans-serif; font-variant-numeric: tabular-nums; }
   .precio s { color: var(--gris-2); font: 400 1rem "IBM Plex Mono", Consolas, monospace; }
   ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; color: #d5d5d9; }
@@ -230,7 +231,7 @@
       <p class="gris">Desbloquea el modo avanzado completo, los presets y Photoshop: el resultado con cada filtro en su capa y el panel de Easy Corona. Tu licencia Premium se convierte en Premium+ para el mismo correo.</p>
     </div>
     <div class="tarjeta">
-      <p class="precio"><b>30,00 €</b><s>49,99 €</s></p>
+      <p class="precio"><b>30,00 €</b><s>49,99 €</s><small>+ impuestos (36,30 € en España con IVA)</small></p>
       <ol>
         <li>Pega aquí tu clave Premium actual y la comprobamos.</li>
         <li>Compra la mejora. En el pago, pega otra vez la clave en «Tu clave Premium actual» (se copia sola al pulsar el botón).</li>
@@ -253,14 +254,14 @@
     <div class="opciones">
       <div class="opcion">
         <h2>Premium</h2>
-        <p class="gris">Crear el HDR a resolución completa y el realce automático, guardando en TIFF, PNG y JPEG, con recortes para redes y el HDR en FITS.</p>
-        <p class="precio"><b style="font-size:2.2rem">19,99 €</b></p>
+        <p class="gris">Crear el HDR a resolución completa y el realce automático, guardando en TIFF, PNG y JPEG, con recortes para redes y el HDR en FITS. Sin modo avanzado, presets ni Photoshop.</p>
+        <p class="precio"><b style="font-size:2.2rem">19,99 €</b><small>+ impuestos (24,19 € en España con IVA)</small></p>
         <a class="boton secundario" href="#" data-enlace="premium">Comprar Premium</a>
       </div>
       <div class="opcion" style="border-color:var(--cobre)">
         <h2>Premium+</h2>
         <p class="gris">Todo lo de Premium, el modo avanzado completo, los presets y Photoshop: el resultado con capas y el panel de Easy Corona.</p>
-        <p class="precio"><b style="font-size:2.2rem">49,99 €</b></p>
+        <p class="precio"><b style="font-size:2.2rem">49,99 €</b><small>+ impuestos (60,49 € en España con IVA)</small></p>
         <a class="boton" href="#" data-enlace="premium_plus">Comprar Premium+</a>
       </div>
     </div>

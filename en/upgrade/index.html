@@ -192,6 +192,7 @@
   .gris { color: var(--gris); }
   .tarjeta { display: grid; gap: 18px; padding: 28px 26px; border: 1px solid var(--cobre); border-radius: 4px; background: var(--cielo-2); }
   .precio { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .precio small { flex-basis: 100%; color: var(--gris); font-size: 0.95rem; line-height: 1.4; }
   .precio b { font: 600 3rem/1 "Barlow Semi Condensed", sans-serif; font-variant-numeric: tabular-nums; }
   .precio s { color: var(--gris-2); font: 400 1rem "IBM Plex Mono", Consolas, monospace; }
   ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; color: #d5d5d9; }
@@ -230,7 +231,7 @@
       <p class="gris">Unlock the full Advanced mode, the presets and Photoshop: the result with each filter on its own layer and the Easy Corona panel. Your Premium license becomes Premium+ for the same email.</p>
     </div>
     <div class="tarjeta">
-      <p class="precio"><b>€30.00</b><s>€49.99</s></p>
+      <p class="precio"><b>€30.00</b><s>€49.99</s><small>+ tax, based on your country (€36.30 in Spain with VAT)</small></p>
       <ol>
         <li>Paste your current Premium key here and we'll check it.</li>
         <li>Buy the upgrade. At checkout, paste the key again in “Your current Premium key” (it is copied automatically when you press the button).</li>
@@ -253,14 +254,14 @@
     <div class="opciones">
       <div class="opcion">
         <h2>Premium</h2>
-        <p class="gris">Create the HDR at full resolution and the automatic enhancement, saving as TIFF, PNG and JPEG, with crops for social media and the HDR as FITS.</p>
-        <p class="precio"><b style="font-size:2.2rem">€19.99</b></p>
+        <p class="gris">Create the HDR at full resolution and the automatic enhancement, saving as TIFF, PNG and JPEG, with crops for social media and the HDR as FITS. No Advanced mode, presets or Photoshop.</p>
+        <p class="precio"><b style="font-size:2.2rem">€19.99</b><small>+ tax, based on your country (€24.19 in Spain with VAT)</small></p>
         <a class="boton secundario" href="#" data-enlace="premium">Buy Premium</a>
       </div>
       <div class="opcion" style="border-color:var(--cobre)">
         <h2>Premium+</h2>
         <p class="gris">Everything in Premium, the full Advanced mode, the presets and Photoshop: the result with layers and the Easy Corona panel.</p>
-        <p class="precio"><b style="font-size:2.2rem">€49.99</b></p>
+        <p class="precio"><b style="font-size:2.2rem">€49.99</b><small>+ tax, based on your country (€60.49 in Spain with VAT)</small></p>
         <a class="boton" href="#" data-enlace="premium_plus">Buy Premium+</a>
       </div>
     </div>

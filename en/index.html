@@ -419,7 +419,8 @@
   .plan.destacado .sello { position: absolute; top: -13px; left: 26px; background: var(--cobre); color: var(--cobre-tinta); font: 600 0.92rem/1 var(--display); letter-spacing: 0.03em; padding: 6px 12px; border-radius: 999px; }
   .plan h3 { font-size: 1.8rem; }
   .plan .para { color: var(--luna); margin-top: 6px; }
-  .precio { display: flex; align-items: baseline; gap: 8px; }
+  .precio { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .precio small { flex-basis: 100%; color: var(--luna); font-size: 0.95rem; line-height: 1.4; }
   .precio b { font: 600 2.9rem/1 var(--display); font-variant-numeric: tabular-nums; }
   .precio span { color: var(--luna); font-size: 0.98rem; }
   .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; }
@@ -699,7 +700,7 @@
         </article>
         <article class="plan">
           <div><h3>Premium</h3><p class="para">To get your corona in one click.</p></div>
-          <p class="precio"><b>€19.99</b><span>one-time payment</span></p>
+          <p class="precio"><b>€19.99</b><span>one-time payment</span><small>+ tax, based on your country (€24.19 in Spain with VAT)</small></p>
           <ul>
             <li>Create the HDR at full resolution</li>
             <li>Automatic enhancement with the Simple mode</li>
@@ -707,13 +708,14 @@
             <li>Crops for social media and the HDR as FITS</li>
             <li class="no">Advanced mode for viewing only</li>
             <li class="no">No presets</li>
+            <li class="no">No Photoshop: the panel is trial only, with a watermark</li>
           </ul>
           <a class="boton boton-secundario" href="#versiones" data-enlace="premium">Buy Premium</a>
         </article>
         <article class="plan destacado">
           <p class="sello">The full one</p>
           <div><h3>Premium+</h3><p class="para">For those who want to control every step.</p></div>
-          <p class="precio"><b>€49.99</b><span>one-time payment</span></p>
+          <p class="precio"><b>€49.99</b><span>one-time payment</span><small>+ tax, based on your country (€60.49 in Spain with VAT)</small></p>
           <ul>
             <li>Everything in Premium</li>
             <li>Full Advanced mode: MGN, WOW, NAFE, FNRGF, enhancement passes, color and Moon</li>
@@ -725,7 +727,7 @@
       </div>
       <p class="aviso-tienda" id="aviso-tienda" role="status"></p>
       <div class="mejora">
-        <p><b>Already have Premium?</b> Move up to Premium+ by paying only the difference: <b>€30.00</b>. In the app: License menu → Upgrade to Premium+.</p>
+        <p><b>Already have Premium?</b> Move up to Premium+ by paying only the difference: <b>€30.00</b> + tax (€36.30 in Spain with VAT). In the app: License menu → Upgrade to Premium+.</p>
         <a class="boton boton-secundario" href="upgrade/?desde=premium">Upgrade to Premium+</a>
       </div>
       <p class="condiciones">One app for the three versions: it downloads for free and, when you buy, it is activated with the key you receive by email. License for one computer, with one year of updates.</p>
