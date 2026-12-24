@@ -22,6 +22,7 @@ const fases = [...historia.querySelectorAll("[data-fase]")];
 const etqExp = [...escenario.querySelectorAll(".etq-exp")];
 const etqCapa = [...escenario.querySelectorAll(".etq-capa")];
 const seguir = escenario.querySelector(".seguir");
+const credito = escenario.querySelector(".credito");
 const N_FASES = 5;
 
 // ---------------------------------------------------------------------------------------------------------------- utilidades
@@ -116,7 +117,7 @@ const u = (m) => m.material.uniforms;
 const loader = new THREE.TextureLoader();
 function cargar(nombre, mesh, cual = "uMap") {
   return new Promise((ok) => {
-    loader.load(IMG + nombre, (tex) => {
+    loader.load(nombre.includes("/") ? nombre : IMG + nombre, (tex) => {
       tex.anisotropy = ANISO;
       tex.colorSpace = THREE.NoColorSpace;
       u(mesh)[cual].value = tex;
@@ -127,7 +128,6 @@ function cargar(nombre, mesh, cual = "uMap") {
   });
 }
 
-const grande = Math.min(screen.width, screen.height) * Math.min(devicePixelRatio || 1, 2) > 1100;
 const resultado = placa(0);
 const exps = Array.from({ length: 11 }, () => placa(1));
 const CAPAS = [  // de abajo arriba, como en el PSD
@@ -151,6 +151,7 @@ function medir() {
   const lado = Math.max(1, i.height);
   D0 = H / (lado * TAN);
   OFF = [((i.left - e.left + i.width / 2) / W) * 2 - 1, 1 - ((i.top - e.top + i.height / 2) / H) * 2];
+  sitios = rejilla();
   pedir();
 }
 
@@ -166,13 +167,36 @@ function camara(t, tabla) {
   return tabla[k].map((v, n) => mix(v, tabla[k + 1][n], s));
 }
 
-// Las 11 exposiciones, en la fase 1, en una rejilla (filas de 4, o de 3 en el móvil): sitio y tamaño de cada una
-function rejilla(estrecha) {
-  const cols = estrecha ? 3 : 4, d = estrecha ? 0.5 : 0.5, paso = d * 1.1, alto = d * 1.3, filas = Math.ceil(11 / cols);
-  const dx = estrecha ? 0 : 0.15;
+// Las 11 exposiciones, en la fase 1, en una rejilla (filas de 4, o de 3 en el móvil): sitio y tamaño de cada una.
+// Si así no cabe en el hueco que deja el texto (móvil bajo, apaisado, tableta), se encoge, se mueve o usa más columnas.
+let sitios = [];
+function rejilla() {
+  const estrecha = W / H < 0.9;
+  const d = 0.5, paso = d * 1.1, alto = d * 1.3, dx = estrecha ? 0 : 0.15, base = estrecha ? 3 : 4;
+  const ppu = H / (2 * D0 * (estrecha ? CAM_ESTRECHA : CAM)[1][2] * TAN);     // píxeles por unidad en la fase 1
+  const cx = ((OFF[0] + 1) / 2) * W, cy = ((1 - OFF[1]) / 2) * H;
+  // el hueco: debajo de la barra y encima del texto (texto abajo) o a su derecha
+  const texto = fases[1], barra = document.querySelector(".barra").offsetHeight, abajo = texto.offsetWidth > W * 0.6;
+  const L = abajo ? 8 : texto.offsetLeft + texto.offsetWidth, R = W - 8;
+  const T = barra + 6, B = abajo ? texto.offsetTop - 10 : H - 8;
+  const PIE = 18;                                                              // la velocidad, debajo de cada una
+  const probar = (cols) => {
+    const filas = Math.ceil(11 / cols), medio = ((cols - 1) / 2) * paso, mf = ((filas - 1) / 2) * alto;
+    // caja de lo que se ve (la corona de cada placa ocupa ±0,36 d) respecto al centro, en píxeles
+    const x0 = (dx - medio - 0.36 * d) * ppu, x1 = (dx + medio + 0.36 * d) * ppu;
+    const y0 = -(mf + 0.46 * d) * ppu, y1 = (mf + 0.46 * d) * ppu;          // hacia abajo, positivo
+    const cabe = cx + x0 >= L && cx + x1 <= R && cy + y0 >= T && cy + y1 + PIE <= B;
+    const k = cabe ? 1 : clamp(Math.min((R - L) / (x1 - x0), (B - T - PIE) / (y1 - y0)), 0.2, 1);
+    const tx = cabe ? 0 : clamp(0, L - (cx + x0 * k), R - (cx + x1 * k));
+    const ty = cabe ? 0 : clamp(0, T - (cy + y0 * k), B - PIE - (cy + y1 * k));
+    return { cols, filas, k, tx, ty };
+  };
+  let m = probar(base);
+  for (let c = base + 1; m.k < 1 && c <= base + 2; c++) { const n = probar(c); if (n.k > m.k + 0.02) m = n; }
   return Array.from({ length: 11 }, (_, i) => {
-    const r = Math.floor(i / cols), c = i % cols, enFila = Math.min(cols, 11 - r * cols);
-    return { x: dx + (c - (enFila - 1) / 2) * paso, y: ((filas - 1) / 2 - r) * alto + d * 0.1, s: d / 2 };
+    const r = Math.floor(i / m.cols), c = i % m.cols, enFila = Math.min(m.cols, 11 - r * m.cols);
+    const x = dx + (c - (enFila - 1) / 2) * paso, y = ((m.filas - 1) / 2 - r) * alto + d * 0.1;
+    return { x: x * m.k + m.tx / ppu, y: y * m.k - m.ty / ppu, s: (d / 2) * m.k };
   });
 }
 
@@ -203,7 +227,6 @@ function colocar(t, mx, my) {
   // Se suman como luz: juntas, cada una pesa 1/11 (su media, que es casi el HDR); separadas, cada una entera.
   const abre = smooth(0.05, 0.85, a1) * (1 - smooth(0.05, 0.85, a2));
   const opE = smooth(0.0, 0.25, a1) * (1 - smooth(0.5, 0.9, a2));
-  const sitios = rejilla(ancho);
   exps.forEach((m, i) => {
     const p = sitios[i];
     m.position.set(p.x * abre, p.y * abre, -0.25 * p.x * p.x * abre);
@@ -239,6 +262,8 @@ function colocar(t, mx, my) {
   etqExp.forEach((el, i) => poner(el, exps[i], smooth(0.55, 0.9, a1) * (1 - smooth(0.0, 0.25, a2)), 0, -1.12));
   etqCapa.forEach((el, j) => poner(el, capas[j], smooth(0.55, 0.95, a4) * (1 - smooth(0.0, 0.3, a5)), 1.0, -1.0));
   seguir.style.opacity = (1 - smooth(0.05, 0.25, t)).toFixed(3);
+  // con poca altura, el crédito de la foto pisaría el nombre de la capa de abajo
+  credito.style.opacity = H > 500 ? "" : (1 - smooth(0.4, 0.7, a4) * (1 - smooth(0.3, 0.6, a5))).toFixed(3);
 
   // textos de cada fase
   fases.forEach((el) => {
@@ -285,16 +310,29 @@ if (matchMedia("(pointer: fine)").matches) {
     pedir();
   }, { passive: true });
 }
-new IntersectionObserver((es) => {
+const vigia = new IntersectionObserver((es) => {
   visible = es[0].isIntersecting;
   if (visible) { ultimo = 0; pedir(); }
-}).observe(historia);
+});
+vigia.observe(historia);
+lienzo.addEventListener("webglcontextrestored", pedir);      // el móvil puede soltar la tarjeta gráfica en segundo plano
+
+// Sin la imagen principal no hay escena: se vuelve a la página sin 3D
+function rendirse() {
+  visible = false;
+  vigia.disconnect();
+  raiz.classList.remove("con-3d");
+  [...fases, seguir, credito].forEach((el) => el.removeAttribute("style"));
+}
 
 // --------------------------------------------------------------------------------------------------------------- arranque
 medir();
-const primera = cargar(grande ? "resultado_1600.jpg" : "resultado_1024.jpg", resultado);
+document.fonts.ready.then(medir);                              // con las letras puestas, el texto ocupa otra cosa
+// la misma que ya ha elegido el <img>: se descarga una sola vez y se ve igual de nítida
+const primera = cargar(portadaImg.currentSrc || "resultado_1024.jpg", resultado);
 const hdr = cargar("hdr_1024.jpg", resultado, "uMap2");
-const todas = primera.then(() => {
+const todas = primera.then((tex) => {
+  if (!tex) return rendirse();
   // la placa ya está donde el <img>: se cambia uno por otro
   renderer.render(scene, camera);
   escenario.classList.add("lienzo-listo");

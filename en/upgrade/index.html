@@ -174,11 +174,11 @@
 </style>
 <style>
   /* The page the app opens (License menu, in English): …/en/upgrade/?desde=gratis|premium */
-  :root { color-scheme: dark; --noche: #141a25; --cielo: #1f2736; --cielo-2: #262f40; --linea: #34405a;
-          --corona: #efe9e1; --gris: #9aa3b6; --gris-2: #717b90; --cobre: #cf8f55; --cobre-claro: #e0a770;
-          --cobre-tinta: #24160a; }
+  :root { color-scheme: dark; --noche: #0f141e; --cielo: #151c29; --cielo-2: #1c2535; --linea: #273246;
+          --corona: #f1ece4; --gris: #a4acbe; --gris-2: #747e93; --cobre: #d4945a; --cobre-claro: #e8b07c;
+          --cobre-tinta: #22150a; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--noche); color: var(--corona);
+  body { margin: 0; font-variant-numeric: lining-nums; background: var(--noche); color: var(--corona);
          font: 400 1.1rem/1.6 "Alegreya Sans", "Corbel", "Segoe UI", sans-serif; }
   main { max-width: 760px; margin-inline: auto; padding-inline: 20px; padding-block: 40px 72px; display: grid; gap: 28px; }
   a { color: var(--cobre-claro); text-underline-offset: 3px; }
@@ -188,8 +188,9 @@
   h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); }
   h2 { font-size: 1.6rem; }
   p { margin: 0; }
-  .etiqueta { font: 400 0.78rem "IBM Plex Mono", Consolas, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobre-claro); }
+  .etiqueta { font: 400 1rem "Alegreya Sans", Corbel, sans-serif; color: var(--cobre-claro); }
   .gris { color: var(--gris); }
+  section:not([hidden]) { display: grid; gap: 26px; }
   .tarjeta { display: grid; gap: 18px; padding: 28px 26px; border: 1px solid var(--cobre); border-radius: 4px; background: var(--cielo-2); }
   .precio { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .precio small { flex-basis: 100%; color: var(--gris); font-size: 0.95rem; line-height: 1.4; }
@@ -216,8 +217,8 @@
 </style>
 <style>
   .pie-guias { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; padding: 0; font-size: 0.95rem; }
-  .pie-guias a { color: var(--gris, #9aa3b6); }
-  .pie-solo { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--gris-2, #717b90); }
+  .pie-guias a { color: var(--gris, #a4acbe); }
+  .pie-solo { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--gris-2, #747e93); }
 </style>
 </head>
 <body>
@@ -226,7 +227,6 @@
 
   <section id="desde-premium" hidden>
     <div style="display:grid;gap:12px">
-      <p class="etiqueta">You have Premium</p>
       <h1>Move up to Premium+ paying only the difference</h1>
       <p class="gris">Unlock the full Advanced mode, the presets and Photoshop: the result with each filter on its own layer and the Easy Corona panel. Your Premium license becomes Premium+ for the same email.</p>
     </div>
@@ -247,7 +247,6 @@
 
   <section id="desde-gratis" hidden>
     <div style="display:grid;gap:12px">
-      <p class="etiqueta">Free version</p>
       <h1>Choose your version</h1>
       <p class="gris">One-time payment. License for one computer, with one year of updates.</p>
     </div>

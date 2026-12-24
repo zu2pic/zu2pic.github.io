@@ -176,8 +176,8 @@
   /* Easy Corona · por dentro (V0_80). Los mismos colores y letras que la portada y el tutorial. */
   :root {
     color-scheme: dark;
-    --noche: #141a25; --cielo: #1f2736; --cielo-2: #262f40; --linea: #34405a; --corona: #efe9e1;
-    --gris: #9aa3b6; --gris-2: #717b90; --cobre: #cf8f55; --cobre-claro: #e0a770; --cobre-tinta: #24160a;
+    --noche: #0f141e; --cielo: #151c29; --cielo-2: #1c2535; --linea: #273246; --corona: #f1ece4;
+    --gris: #a4acbe; --gris-2: #747e93; --cobre: #d4945a; --cobre-claro: #e8b07c; --cobre-tinta: #22150a;
     --azul: #8fb0e0; --rojo: #e07a7a;
     --display: "Barlow Semi Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
     --texto: "Alegreya Sans", "Corbel", "Segoe UI", sans-serif;
@@ -187,7 +187,7 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
-  body { margin: 0; background: var(--noche); color: var(--corona); font: 400 1.125rem/1.6 var(--texto); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font-variant-numeric: lining-nums; background: var(--noche); color: var(--corona); font: 400 1.125rem/1.6 var(--texto); -webkit-font-smoothing: antialiased; }
   img { max-width: 100%; display: block; height: auto; }
   a { color: var(--cobre-claro); text-underline-offset: 3px; }
   a:hover { color: var(--corona); }
@@ -198,7 +198,7 @@
   h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
   h3 { font-size: 1.25rem; }
   p { margin: 0; }
-  .etiqueta { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobre-claro); }
+  .etiqueta { font-family: var(--texto); font-size: 1rem; color: var(--cobre-claro); }
   .entradilla { color: var(--gris); max-width: var(--lectura); font-size: 1.2rem; }
 
   /* Barra superior (como el tutorial) */
@@ -211,7 +211,6 @@
   .barra nav { display: flex; align-items: center; gap: 22px; }
   .barra nav a { color: var(--gris); text-decoration: none; font-size: 1rem; }
   .barra nav a:hover { color: var(--corona); }
-  .barra nav a.idioma { font: 500 0.82rem/1 var(--mono); letter-spacing: 0.08em; }
   .boton { display: inline-flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--display); letter-spacing: 0.03em; text-decoration: none;
            padding: 12px 18px; border-radius: 3px; background: var(--cobre); color: var(--cobre-tinta) !important; }
   .boton:hover { background: var(--cobre-claro); }
@@ -260,7 +259,7 @@
   .formula small { display: block; color: var(--gris); font-size: 0.8rem; white-space: normal; }
   .nota { padding: 14px 18px; border-left: 3px solid var(--linea); background: var(--cielo); color: var(--gris); border-radius: 0 4px 4px 0; font-size: 1rem; }
   .ref { color: var(--gris-2); font: 400 0.82rem/1.5 var(--mono); }
-  .beta { display: inline-block; font: 500 0.7rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cobre-tinta);
+  .beta { display: inline-block; font: 500 0.85rem/1 var(--texto); color: var(--cobre-tinta);
           background: var(--cobre); padding: 4px 6px; border-radius: 2px; vertical-align: middle; margin-left: 6px; }
 
   /* Figuras, rejillas y comparadores */
@@ -283,7 +282,7 @@
                      font: 600 0.95rem/1 var(--mono); box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
   .comparador input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
   .comparador input:focus-visible ~ .asa { outline: 2px solid var(--cobre-claro); outline-offset: 3px; }
-  .rotulo { position: absolute; top: 10px; z-index: 1; font: 500 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  .rotulo { position: absolute; top: 10px; z-index: 1; font: 500 1rem var(--texto);
             padding: 5px 8px; background: rgba(13, 17, 25, 0.75); border-radius: 2px; pointer-events: none; }
   .rotulo.izq { left: 10px; color: var(--gris); }
   .rotulo.der { right: 10px; color: var(--cobre-claro); }
@@ -326,11 +325,14 @@
   footer .envoltura { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
   footer a { color: var(--gris); }
   .correo { font-family: var(--mono); color: var(--corona); }
+  .barra .marca, .barra .boton { white-space: nowrap; }
+  .barra .corto { display: none; }
+  @media (max-width: 440px) { .barra nav { gap: 14px; } .barra .boton { padding: 11px 14px; } .barra .si-cabe { display: none; } .barra .corto { display: inline; } }
 </style>
 <style>
   .pie-guias { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; padding: 0; font-size: 0.95rem; }
-  .pie-guias a { color: var(--gris, #9aa3b6); }
-  .pie-solo { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--gris-2, #717b90); }
+  .pie-guias a { color: var(--gris, #a4acbe); }
+  .pie-solo { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--gris-2, #747e93); }
 </style>
 </head>
 <body>
@@ -342,14 +344,13 @@
       <a class="ocultable" href="../tutorial/">Tutorial</a>
       <a class="ocultable" href="../#versiones">Versiones</a>
       <a class="idioma" href="../en/technical/" hreflang="en" lang="en" data-idioma="en">English</a>
-      <a class="boton" href="../#descargar">Descargar gratis</a>
+      <a class="boton" href="../#descargar">Descargar<span class="si-cabe"> gratis</span></a>
     </nav>
   </div>
 </header>
 
 <main id="inicio">
   <div class="envoltura cabeza">
-    <p class="etiqueta">Por dentro</p>
     <h1>Del RAW a la corona: qué calcula Easy Corona</h1>
     <p class="entradilla">Cada paso de la app explicado sin código: qué se mide, qué se calcula y por qué. Todas las imágenes son del mismo eclipse (12 de agosto de 2026, 600 mm) y están calculadas con las mismas funciones de la app.</p>
 
@@ -459,7 +460,7 @@
             <text class="d-t" x="20" y="28">fotos sueltas</text>
             <g class="d-caja"><rect x="20" y="40" width="36" height="26" rx="2"/><rect x="62" y="40" width="36" height="26" rx="2"/><rect x="104" y="40" width="36" height="26" rx="2"/><rect x="146" y="40" width="36" height="26" rx="2"/><rect x="188" y="40" width="36" height="26" rx="2"/><rect x="230" y="40" width="36" height="26" rx="2"/><rect x="272" y="40" width="36" height="26" rx="2"/><rect x="314" y="40" width="36" height="26" rx="2"/><rect x="356" y="40" width="36" height="26" rx="2"/><rect x="398" y="40" width="36" height="26" rx="2"/></g>
             <path class="d-linea" d="M240 78 v26" marker-end="url(#raw-f)"/>
-            <defs><marker id="raw-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#9aa3b6"/></marker></defs>
+            <defs><marker id="raw-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#a4acbe"/></marker></defs>
             <g class="d-t">
               <text x="20" y="132">1/4000 s · ISO 100</text><text x="20" y="166">1/500 s · ISO 100</text><text x="20" y="200">1/30 s · ISO 400</text><text x="20" y="234">1/4 s · ISO 800</text>
             </g>
@@ -470,7 +471,7 @@
               <rect x="200" y="218" width="30" height="22" rx="2"/><rect x="234" y="218" width="30" height="22" rx="2"/>
             </g>
             <path class="d-cobre" d="M440 120 V236" marker-end="url(#raw-c)"/>
-            <defs><marker id="raw-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e0a770"/></marker></defs>
+            <defs><marker id="raw-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e8b07c"/></marker></defs>
             <text class="d-tco" x="430" y="178" text-anchor="end">más luz</text>
           </svg>
           <figcaption>Cada grupo es una exposición; el orden por luz decide qué fotos sirven para la cromosfera (las más rápidas) y cuáles para la luz cenicienta (las más largas).</figcaption>
@@ -502,7 +503,7 @@
               <radialGradient id="cal-c" cx="50%" cy="50%" r="50%"><stop offset=".3" stop-color="#fbf8f0"/><stop offset=".55" stop-color="#e3e6ee" stop-opacity=".55"/><stop offset="1" stop-color="#e3e6ee" stop-opacity="0"/></radialGradient>
             </defs>
             <rect x="14" y="40" width="92" height="92" rx="3" fill="#56617a"/><circle cx="60" cy="86" r="40" fill="url(#cal-c)"/><circle cx="60" cy="86" r="12" fill="#07090d"/><rect x="14" y="40" width="92" height="92" rx="3" fill="url(#cal-v)"/><circle cx="38" cy="102" r="7" fill="#000" opacity=".3"/>
-            <rect x="134" y="40" width="92" height="92" rx="3" fill="#10141c" stroke="#34405a"/>
+            <rect x="134" y="40" width="92" height="92" rx="3" fill="#10141c" stroke="#273246"/>
             <rect x="254" y="40" width="92" height="92" rx="3" fill="#f2f4f8"/><rect x="254" y="40" width="92" height="92" rx="3" fill="url(#cal-v)"/><circle cx="278" cy="102" r="7" fill="#000" opacity=".3"/>
             <rect x="374" y="40" width="92" height="92" rx="3" fill="#56617a"/><circle cx="420" cy="86" r="40" fill="url(#cal-c)"/><circle cx="420" cy="86" r="12" fill="#07090d"/>
             <g fill="#ff6a6a"><circle cx="36" cy="60" r="2"/><circle cx="86" cy="112" r="2"/><circle cx="84" cy="66" r="1.6"/><circle cx="156" cy="60" r="2"/><circle cx="206" cy="112" r="2"/><circle cx="204" cy="66" r="1.6"/></g>
@@ -531,7 +532,7 @@
         </div>
         <figure>
           <svg class="diagrama" viewBox="0 0 480 260" role="img" aria-label="El borde de la Luna se mide en muchos ángulos: a lo largo de cada radio el brillo pasa de oscuro a claro">
-            <defs><radialGradient id="luna-c" cx="50%" cy="50%" r="50%"><stop offset=".42" stop-color="#efe9e1"/><stop offset=".58" stop-color="#8e96a6"/><stop offset="1" stop-color="#0d1119"/></radialGradient></defs>
+            <defs><radialGradient id="luna-c" cx="50%" cy="50%" r="50%"><stop offset=".42" stop-color="#f1ece4"/><stop offset=".58" stop-color="#8e96a6"/><stop offset="1" stop-color="#0d1119"/></radialGradient></defs>
             <rect class="d-fondo" x="0" y="0" width="480" height="260" rx="4"/>
             <circle cx="130" cy="130" r="118" fill="url(#luna-c)"/>
             <circle class="d-luna" cx="130" cy="130" r="52"/>
@@ -571,15 +572,15 @@
         <figure>
           <svg class="diagrama" viewBox="0 0 540 300" role="img" aria-label="Ventanas alrededor del Sol: cada una mide su desplazamiento; la Luna se desplaza respecto a la corona durante la totalidad">
             <defs>
-              <radialGradient id="ali-c" cx="50%" cy="50%" r="50%"><stop offset=".36" stop-color="#efe9e1"/><stop offset=".55" stop-color="#717b90"/><stop offset="1" stop-color="#0d1119"/></radialGradient>
-              <marker id="ali-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e0a770"/></marker>
+              <radialGradient id="ali-c" cx="50%" cy="50%" r="50%"><stop offset=".36" stop-color="#f1ece4"/><stop offset=".55" stop-color="#747e93"/><stop offset="1" stop-color="#0d1119"/></radialGradient>
+              <marker id="ali-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#e8b07c"/></marker>
             </defs>
             <rect class="d-fondo" x="0" y="0" width="540" height="300" rx="4"/>
             <circle cx="170" cy="150" r="140" fill="url(#ali-c)"/>
             <circle class="d-luna" cx="164" cy="152" r="50"/>
             <circle class="d-luna-b" cx="178" cy="148" r="50"/>
             <path class="d-cobre" d="M150 210 l30 -8" marker-end="url(#ali-f)" stroke-width="1.6"/>
-            <g fill="none" stroke="#e0a770" stroke-width="1.4">
+            <g fill="none" stroke="#e8b07c" stroke-width="1.4">
               <rect x="158" y="56" width="24" height="24"/><rect x="216" y="72" width="24" height="24"/><rect x="246" y="128" width="24" height="24"/>
               <rect x="230" y="190" width="24" height="24"/><rect x="172" y="222" width="24" height="24"/><rect x="108" y="206" width="24" height="24"/>
               <rect x="78" y="146" width="24" height="24"/><rect x="96" y="84" width="24" height="24"/>
@@ -615,7 +616,7 @@
         </div>
         <figure>
           <svg class="diagrama" viewBox="0 0 480 240" role="img" aria-label="Promedio normal: el borde de la Luna repetido; con una sola Luna: un borde nítido">
-            <defs><radialGradient id="pro-c" cx="50%" cy="50%" r="50%"><stop offset=".4" stop-color="#efe9e1"/><stop offset=".62" stop-color="#717b90"/><stop offset="1" stop-color="#1f2736"/></radialGradient></defs>
+            <defs><radialGradient id="pro-c" cx="50%" cy="50%" r="50%"><stop offset=".4" stop-color="#f1ece4"/><stop offset=".62" stop-color="#747e93"/><stop offset="1" stop-color="#151c29"/></radialGradient></defs>
             <circle cx="120" cy="110" r="96" fill="url(#pro-c)"/>
             <circle cx="114" cy="112" r="40" fill="#05070b" opacity=".45"/><circle cx="120" cy="110" r="40" fill="#05070b" opacity=".45"/><circle cx="126" cy="108" r="40" fill="#05070b" opacity=".45"/>
             <circle cx="360" cy="110" r="96" fill="url(#pro-c)"/>
@@ -674,11 +675,11 @@
         </div>
         <figure>
           <svg class="diagrama" viewBox="0 0 480 260" role="img" aria-label="El encuadre del 600 mm dentro del campo más amplio del 300 mm">
-            <defs><radialGradient id="foc-c" cx="50%" cy="50%" r="50%"><stop offset=".12" stop-color="#efe9e1"/><stop offset=".4" stop-color="#717b90"/><stop offset="1" stop-color="#0d1119"/></radialGradient></defs>
-            <rect x="20" y="16" width="440" height="228" rx="3" fill="#0d1119" stroke="#9aa3b6"/>
+            <defs><radialGradient id="foc-c" cx="50%" cy="50%" r="50%"><stop offset=".12" stop-color="#f1ece4"/><stop offset=".4" stop-color="#747e93"/><stop offset="1" stop-color="#0d1119"/></radialGradient></defs>
+            <rect x="20" y="16" width="440" height="228" rx="3" fill="#0d1119" stroke="#a4acbe"/>
             <circle cx="240" cy="130" r="150" fill="url(#foc-c)"/>
             <path d="M20 244 C 90 206 150 214 210 230 C 280 246 360 196 460 222 V244 Z" fill="#05070b"/>
-            <rect x="160" y="80" width="160" height="100" fill="none" stroke="#e0a770" stroke-width="2"/>
+            <rect x="160" y="80" width="160" height="100" fill="none" stroke="#e8b07c" stroke-width="2"/>
             <circle cx="240" cy="130" r="18" fill="#05070b"/>
             <text class="d-tco" x="166" y="74">600 mm: detalle</text>
             <text class="d-t" x="28" y="34">300 mm: campo amplio</text>
@@ -836,7 +837,7 @@
             <rect class="d-fondo" x="0" y="0" width="520" height="300" rx="4"/>
             <g class="d-fina"><circle cx="170" cy="150" r="78"/><circle cx="170" cy="150" r="112"/></g>
             <circle class="d-luna" cx="170" cy="150" r="52"/>
-            <g fill="#e0a770" opacity=".75">
+            <g fill="#e8b07c" opacity=".75">
               <ellipse cx="170" cy="72" rx="26" ry="4"/><ellipse cx="248" cy="150" rx="4" ry="26"/><ellipse cx="170" cy="228" rx="26" ry="4"/><ellipse cx="92" cy="150" rx="4" ry="26"/>
               <ellipse cx="0" cy="0" rx="26" ry="4" transform="translate(225 95) rotate(45)"/><ellipse cx="0" cy="0" rx="26" ry="4" transform="translate(225 205) rotate(-45)"/>
               <ellipse cx="0" cy="0" rx="26" ry="4" transform="translate(115 205) rotate(45)"/><ellipse cx="0" cy="0" rx="26" ry="4" transform="translate(115 95) rotate(-45)"/>
@@ -1012,7 +1013,7 @@
         <div style="display:grid;gap:14px">
           <svg class="diagrama" viewBox="0 0 480 200" role="img" aria-label="Dos fotos con la Luna tapando lados distintos de la cromosfera; apiladas en el marco del Sol, la cromosfera queda completa">
             <defs>
-              <radialGradient id="cro-c" cx="50%" cy="50%" r="50%"><stop offset=".5" stop-color="#3b4253"/><stop offset="1" stop-color="#1f2736"/></radialGradient>
+              <radialGradient id="cro-c" cx="50%" cy="50%" r="50%"><stop offset=".5" stop-color="#3b4253"/><stop offset="1" stop-color="#151c29"/></radialGradient>
             </defs>
             <g>
               <circle cx="80" cy="90" r="62" fill="url(#cro-c)"/>
@@ -1108,8 +1109,8 @@
   <div class="envoltura">
     <p>Easy Corona © 2026 Iker Zubizarreta · Contacto: <span class="correo">zu3run@gmail.com</span></p>
     <p><a href="../legal/contrato.html">Contrato de licencia</a> · <a href="../legal/privacidad.html">Privacidad</a></p>
-  </div>
-<nav class="pie-guias" aria-label="Guías"><span>Guías:</span><a href="../guias/fotografiar-eclipse-2027/">Fotografiar el eclipse de 2027</a><a href="../guias/procesar-fotos-eclipse/">Procesar las fotos de un eclipse</a></nav>
+  <nav class="pie-guias" aria-label="Guías"><span>Guías:</span><a href="../guias/fotografiar-eclipse-2027/">Fotografiar el eclipse de 2027</a><a href="../guias/procesar-fotos-eclipse/">Procesar las fotos de un eclipse</a></nav>
+</div>
 </footer>
 <script>
   try { localStorage.setItem("easycorona_idioma", "es"); } catch (e) {}

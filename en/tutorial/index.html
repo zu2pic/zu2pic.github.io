@@ -176,8 +176,8 @@
   /* Easy Corona · tutorial (V0_71). Same colors and fonts as the home page. */
   :root {
     color-scheme: dark;
-    --noche: #141a25; --cielo: #1f2736; --cielo-2: #262f40; --linea: #34405a; --corona: #efe9e1;
-    --gris: #9aa3b6; --gris-2: #717b90; --cobre: #cf8f55; --cobre-claro: #e0a770; --cobre-tinta: #24160a;
+    --noche: #0f141e; --cielo: #151c29; --cielo-2: #1c2535; --linea: #273246; --corona: #f1ece4;
+    --gris: #a4acbe; --gris-2: #747e93; --cobre: #d4945a; --cobre-claro: #e8b07c; --cobre-tinta: #22150a;
     --display: "Barlow Semi Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
     --texto: "Alegreya Sans", "Corbel", "Segoe UI", sans-serif;
     --mono: "IBM Plex Mono", "Consolas", monospace;
@@ -186,7 +186,7 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--noche); color: var(--corona); font: 400 1.125rem/1.6 var(--texto); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font-variant-numeric: lining-nums; background: var(--noche); color: var(--corona); font: 400 1.125rem/1.6 var(--texto); -webkit-font-smoothing: antialiased; }
   img { max-width: 100%; display: block; height: auto; }
   a { color: var(--cobre-claro); text-underline-offset: 3px; }
   a:hover { color: var(--corona); }
@@ -196,7 +196,7 @@
   h1 { font-size: clamp(2.4rem, 5.6vw, 4rem); font-weight: 700; }
   h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
   p { margin: 0; }
-  .etiqueta { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobre-claro); }
+  .etiqueta { font-family: var(--texto); font-size: 1rem; color: var(--cobre-claro); }
   .entradilla { color: var(--gris); max-width: var(--lectura); font-size: 1.2rem; }
   .barra { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--noche) 82%, transparent);
            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in srgb, var(--linea) 60%, transparent); }
@@ -207,7 +207,6 @@
   .barra nav { display: flex; align-items: center; gap: 22px; }
   .barra nav a { color: var(--gris); text-decoration: none; font-size: 1rem; }
   .barra nav a:hover { color: var(--corona); }
-  .barra nav a.idioma { font: 500 0.82rem/1 var(--mono); letter-spacing: 0.08em; }
   .boton { display: inline-flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--display); letter-spacing: 0.03em; text-decoration: none;
            padding: 12px 18px; border-radius: 3px; background: var(--cobre); color: var(--cobre-tinta) !important; }
   .boton:hover { background: var(--cobre-claro); }
@@ -232,7 +231,7 @@
   figure img { border: 1px solid var(--linea); border-radius: 4px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
   figure.pequena img { max-width: min(640px, 100%); }
   figcaption { margin-top: 10px; color: var(--gris-2); font: 400 0.85rem/1.5 var(--mono); }
-  .beta { display: inline-block; font: 500 0.7rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cobre-tinta);
+  .beta { display: inline-block; font: 500 0.85rem/1 var(--texto); color: var(--cobre-tinta);
           background: var(--cobre); padding: 4px 6px; border-radius: 2px; vertical-align: middle; margin-left: 6px; }
   .nota { padding: 16px 20px; border-left: 3px solid var(--cobre); background: var(--cielo); color: var(--gris) !important; border-radius: 0 4px 4px 0; }
   .ui { font: 500 1em var(--texto); color: var(--corona); background: var(--cielo-2); padding: 1px 7px; border-radius: 3px; white-space: nowrap; }
@@ -242,11 +241,14 @@
   footer .envoltura { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
   footer a { color: var(--gris); }
   .correo { font-family: var(--mono); color: var(--corona); }
+  .barra .marca, .barra .boton { white-space: nowrap; }
+  .barra .corto { display: none; }
+  @media (max-width: 440px) { .barra nav { gap: 14px; } .barra .boton { padding: 11px 14px; } .barra .si-cabe { display: none; } .barra .corto { display: inline; } }
 </style>
 <style>
   .pie-guias { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; padding: 0; font-size: 0.95rem; }
-  .pie-guias a { color: var(--gris, #9aa3b6); }
-  .pie-solo { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--gris-2, #717b90); }
+  .pie-guias a { color: var(--gris, #a4acbe); }
+  .pie-solo { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--gris-2, #747e93); }
 </style>
 </head>
 <body>
@@ -259,16 +261,16 @@
       <a class="ocultable" href="../technical/">Under the hood</a>
       <a class="ocultable" href="../#versiones">Versions</a>
       <a class="idioma" href="../../tutorial/" hreflang="es" lang="es" data-idioma="es">Español</a>
-      <a class="boton" href="../#descargar">Free download</a>
+      <a class="boton" href="../#descargar"><span class="si-cabe">Free download</span><span class="corto">Download</span></a>
     </nav>
   </div>
 </header>
 
 <main id="inicio">
   <div class="envoltura cabeza">
-    <p class="etiqueta">Tutorial</p>
     <h1>Easy Corona, step by step</h1>
     <p class="entradilla">Everything the app does, from the photo folder to the final result. In a hurry? <span class="ui">Create HDR</span> → <span class="ui">Create HDR automatically</span>, add your photos and press <span class="ui">Create the HDR</span>. The rest is for fine-tuning.</p>
+    <p hidden><a class="boton boton-secundario" href="https://www.youtube.com/@EasyCorona" target="_blank" rel="noopener">Watch the video tutorials (YouTube)</a></p>
     <ol class="indice">
       <li><a href="#antes">Before you start</a></li>
       <li><a href="#inicio-app">Home</a></li>
@@ -511,8 +513,8 @@
   <div class="envoltura">
     <p>Easy Corona © 2026 Iker Zubizarreta · Contact: <span class="correo">zu3run@gmail.com</span></p>
     <p><a href="../legal/license.html">License agreement</a> · <a href="../legal/privacy.html">Privacy</a></p>
-  </div>
-<nav class="pie-guias" aria-label="Guides"><span>Guides:</span><a href="../../en/guides/photograph-total-eclipse-2027/">Photographing the 2027 eclipse</a><a href="../../en/guides/process-eclipse-photos/">Processing eclipse photos</a></nav>
+  <nav class="pie-guias" aria-label="Guides"><span>Guides:</span><a href="../../en/guides/photograph-total-eclipse-2027/">Photographing the 2027 eclipse</a><a href="../../en/guides/process-eclipse-photos/">Processing eclipse photos</a></nav>
+</div>
 </footer>
 <script>
   try { localStorage.setItem("easycorona_idioma", "en"); } catch (e) {}

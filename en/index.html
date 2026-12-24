@@ -212,32 +212,34 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: var(--barra); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-  body { margin: 0; background: var(--noche); color: var(--corona); font: 400 1.125rem/1.6 var(--texto); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--noche); color: var(--corona); font: 400 1.125rem/1.6 var(--texto); font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
   img { max-width: 100%; display: block; }
   a { color: var(--cobre-claro); text-underline-offset: 3px; }
   a:hover { color: var(--corona); }
   :focus-visible { outline: 2px solid var(--cobre-claro); outline-offset: 3px; border-radius: 2px; }
   p { margin: 0; }
   h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1; margin: 0; text-wrap: balance; }
-  h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); letter-spacing: -0.005em; }
+  h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); letter-spacing: -0.005em; }
   h3 { font-size: 1.35rem; line-height: 1.15; }
   .envoltura { max-width: calc(var(--ancho) + 2 * var(--margen)); margin-inline: auto; padding-inline: var(--margen); }
   .entradilla { color: var(--luna); font-size: 1.2rem; max-width: 34em; }
-  section.bloque { padding-block: clamp(72px, 10vw, 128px); }
+  .bloque { padding-block: clamp(80px, 10vw, 136px) 0; }
+  #preguntas { padding-bottom: clamp(64px, 8vw, 104px); }
+  [hidden] { display: none !important; }
   .cabeza { display: grid; gap: 16px; margin-bottom: clamp(32px, 5vw, 56px); max-width: 720px; }
 
   /* Botones */
   .boton {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.26em;
     font: 600 1.08rem/1 var(--display); letter-spacing: 0.02em; text-decoration: none;
-    padding: 15px 24px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+    padding: 15px 24px; border-radius: 4px; border: 1px solid transparent; cursor: pointer;
     transition: background .15s, color .15s, border-color .15s;
   }
   .boton-principal { background: var(--cobre); color: var(--cobre-tinta); }
   .boton-principal:hover { background: var(--cobre-claro); color: var(--cobre-tinta); }
   .boton-secundario { border-color: color-mix(in srgb, var(--corona) 28%, transparent); color: var(--corona); background: transparent; }
   .boton-secundario:hover { border-color: var(--corona); color: var(--corona); }
-  .boton small { font: 500 0.9rem/1 var(--texto); letter-spacing: 0; opacity: 0.72; }
+  .boton small { font: 500 0.95rem/1 var(--texto); letter-spacing: 0; margin-left: 0.4em; }
   .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
 
   /* Barra superior: encima de la portada */
@@ -255,11 +257,18 @@
   .barra nav a:not(.boton) { color: var(--luna); text-decoration: none; font-size: 1rem; white-space: nowrap; }
   .barra nav a:not(.boton):hover { color: var(--corona); }
   .barra .boton { padding: 10px 16px; font-size: 0.98rem; white-space: nowrap; gap: 0.26em; }
-  @media (max-width: 960px) { .barra nav { gap: 16px; } .barra nav a[href="#preguntas"] { display: none; } }
-  @media (max-width: 820px) { .barra nav a[href="#como"] { display: none; } }
-  @media (max-width: 720px) { .barra nav a:not(.boton):not(.idioma) { display: none; } }
-  .barra .no-cabe { display: none; }
-  @media (max-width: 440px) { .barra nav { gap: 14px; } .barra .si-cabe { display: none; } .barra .no-cabe { display: inline; } }
+  /* En el móvil, los enlaces van en un menú que se despliega */
+  .menu { display: none; border: 0 !important; }
+  .barra .corto, .plan .corto { display: none; }
+  @media (max-width: 760px) {
+    .barra nav { gap: 8px; }
+    .barra nav > a:not(.boton) { display: none; }
+    .menu { display: block; position: relative; }
+    .menu summary { padding: 11px 12px; font: 600 0.98rem/1 var(--display); letter-spacing: 0.02em; }
+    .menu > div { position: absolute; top: calc(100% + 12px); right: 0; width: 12rem; padding: 8px 0; gap: 0; background: var(--noche-2); border: 1px solid var(--linea); border-radius: 6px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); }
+    .menu > div a { padding: 11px 18px; font-size: 1.08rem !important; color: var(--corona) !important; }
+  }
+  @media (max-width: 440px) { .barra .si-cabe { display: none; } .barra .corto { display: inline; } }
 
   /* ---------------------------------------------------------------- Portada e historia (3D) */
   /* La imagen de la portada: cuadrada, con una viñeta radial que la funde con el fondo (la misma que dibuja el 3D) */
@@ -305,7 +314,6 @@
   .fase:not(.fase-portada) > div { display: grid; gap: 14px; align-content: start; }
   .fase p { color: var(--luna); max-width: 30em; }
   .fase h2 { font-size: clamp(2.1rem, 4vw, 3.2rem); }
-  .fase .paso { font: 500 0.95rem/1 var(--mono); color: var(--cobre-claro); font-variant-numeric: tabular-nums; }
   .fase .acciones { margin-top: 8px; }
   .fase figure { margin: 0; }
   .fase figure img { width: 100%; height: auto; border-radius: 6px; }
@@ -344,126 +352,189 @@
     .etq i { display: none; }
   }
 
-  /* ---------------------------------------------------------------- Antes y después */
+  /* Móvil apaisado (poca altura): texto a la izquierda y la corona a la derecha, todo más pequeño para que quepa */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .portada { --lado: min(112svh, 60vw); --cx: 70%; --cy: calc(50% + var(--barra) / 2); min-height: 370px; }
+    .fase-portada { top: var(--cy); bottom: auto; transform: translateY(-50%); left: var(--margen); right: auto; width: min(30rem, 48vw); gap: 10px; }
+    .fase-portada h1 { font-size: clamp(1.7rem, 10svh, 2.6rem); }
+    .fase-portada .entradilla { font-size: 1rem; line-height: 1.4; }
+    .fase-portada .boton { padding: 11px 16px; font-size: 0.98rem; }
+    .fase-portada .datos { font-size: 0.85rem; line-height: 1.35; }
+    .seguir { display: none; }
+    .con-3d .fase:not(.fase-portada) { top: calc(50% + var(--barra) / 2); bottom: auto; margin-top: -5em; left: var(--margen); right: auto; width: min(24rem, 38vw); gap: 8px; }
+    .con-3d .fase h2 { font-size: clamp(1.6rem, 9svh, 2.2rem); }
+    .con-3d .fase p { font-size: 1rem; line-height: 1.45; }
+    .etq b { font-size: 0.68rem; }
+    .etq i { display: none; }
+  }
+
+  /* ---------------------------------------------------------------- Antes y después: de lado a lado */
+  #antes .cabeza { margin-bottom: clamp(24px, 3vw, 36px); }
   .comparador {
-    position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #0b0f16; --pos: 50%;
-    max-width: calc(80svh * 1.6); margin-inline: auto;
+    position: relative; overflow: hidden; background: #0b0f16; --pos: 50%;
+    width: 100%; max-width: 1600px; margin-inline: auto; aspect-ratio: 16 / 10; max-height: calc(100svh - var(--barra) - 84px);
     user-select: none; -webkit-user-select: none;
   }
   .comparador img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .comparador .despues { clip-path: inset(0 0 0 var(--pos)); }
   .comparador .raya { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--corona); pointer-events: none; }
   .comparador .asa {
-    position: absolute; top: 50%; left: var(--pos); width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+    position: absolute; top: 50%; left: var(--pos); width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%;
     background: var(--corona); pointer-events: none; box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
   }
   .comparador .asa::before, .comparador .asa::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; margin-top: -6px; border: 6px solid transparent; }
-  .comparador .asa::before { left: 6px; border-right-color: var(--noche); }
-  .comparador .asa::after { right: 6px; border-left-color: var(--noche); }
-  .comparador input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .comparador .asa::before { left: 7px; border-right-color: var(--noche); }
+  .comparador .asa::after { right: 7px; border-left-color: var(--noche); }
+  .comparador input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
   .comparador input:focus-visible ~ .asa { outline: 2px solid var(--cobre-claro); outline-offset: 3px; }
-  .rotulo { position: absolute; top: 16px; z-index: 1; font-size: 0.95rem; padding: 5px 12px; background: rgba(11, 15, 22, 0.66); border-radius: 999px; pointer-events: none; }
-  .rotulo.izq { left: 16px; color: var(--luna); }
-  .rotulo.der { right: 16px; color: var(--corona); }
-  .pie { margin: 14px auto 0; color: var(--luna-2); font-size: 0.95rem; max-width: calc(80svh * 1.6); }
+  .lados { display: flex; justify-content: space-between; gap: 24px; margin-top: 14px; color: var(--luna); }
+  .lados span:last-child { color: var(--corona); text-align: right; }
+  @media (max-width: 640px) { .comparador { aspect-ratio: 4 / 5; max-height: 72svh; } }
 
-  /* ---------------------------------------------------------------- Color y realce */
-  .eleccion { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+  /* ---------------------------------------------------------------- Color y realce: los mandos de la app */
+  .eleccion { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
   .eleccion .cabeza { margin-bottom: 0; }
-  .controles { display: grid; gap: 22px; margin-top: 18px; }
-  .grupo { display: grid; gap: 10px; }
-  .grupo > span { color: var(--luna-2); font-size: 0.98rem; }
-  .segmentos { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--linea); border-radius: 999px; width: fit-content; }
-  .segmentos button {
-    font: 600 1.02rem/1 var(--display); letter-spacing: 0.02em; color: var(--luna); background: none; border: 0; cursor: pointer;
-    padding: 11px 18px; border-radius: 999px; transition: background .15s, color .15s;
+  .controles { display: grid; gap: 30px; margin-top: 30px; }
+  .colores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .colores button { display: grid; gap: 9px; font: 400 1rem/1.2 var(--texto); color: var(--luna); text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
+  .colores img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; outline: 2px solid transparent; outline-offset: 3px; transition: outline-color .15s; }
+  .colores button:hover { color: var(--corona); }
+  .colores button:hover img { outline-color: var(--linea); }
+  .colores button[aria-pressed="true"] { color: var(--corona); }
+  .colores button[aria-pressed="true"] img { outline-color: var(--cobre); }
+  .realce { display: grid; gap: 10px; }
+  .realce label { color: var(--luna); }
+  .realce input { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; background: none; cursor: pointer; }
+  .realce input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--linea); }
+  .realce input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--linea); }
+  .realce input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 24px; margin-top: -9px; border: 0; border-radius: 3px; background: var(--cobre); }
+  .realce input::-moz-range-thumb { width: 30px; height: 24px; border: 0; border-radius: 3px; background: var(--cobre); }
+  .realce input:hover::-webkit-slider-thumb { background: var(--cobre-claro); }
+  .niveles { display: flex; justify-content: space-between; color: var(--luna-2); }
+  .niveles .puesto { color: var(--corona); }
+  .muestra { margin: 0; }
+  .muestra img { width: 100%; max-width: 86svh; height: auto; aspect-ratio: 1; margin-inline: auto; border-radius: 4px; background: #0b0f16; }
+  @media (max-width: 860px) {
+    .eleccion { grid-template-columns: minmax(0, 1fr); }
+    .muestra { grid-row: 2; }
+    .eleccion > div { display: contents; }
+    .controles { margin-top: 0; }
   }
-  .segmentos button:hover { color: var(--corona); }
-  .segmentos button[aria-pressed="true"] { background: var(--cobre); color: var(--cobre-tinta); }
-  .mia { justify-self: start; font: inherit; color: var(--cobre-claro); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-  .mia[aria-pressed="true"] { color: var(--corona); }
-  .muestra { margin: 0; display: grid; gap: 12px; }
-  .muestra img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; background: #0b0f16; }
-  .muestra figcaption { color: var(--luna-2); font-size: 0.95rem; }
-  @media (max-width: 860px) { .eleccion { grid-template-columns: minmax(0, 1fr); } }
 
-  /* ---------------------------------------------------------------- Y además */
-  .extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 44px) clamp(18px, 3vw, 32px); margin: 0; padding: 0; list-style: none; }
-  @media (max-width: 900px) { .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 540px) { .extras { grid-template-columns: minmax(0, 1fr); } }
-  .extras figure { margin: 0; display: grid; gap: 14px; align-content: start; }
-  .extras img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: #0b0f16; }
-  .extras img.arriba { object-position: 50% 0; }
-  .extras img.esquina { object-position: 0 0; }
-  .extras figcaption { display: grid; gap: 4px; }
-  .extras figcaption span { color: var(--luna); font-size: 1.02rem; line-height: 1.45; }
-  .formatos { margin-top: clamp(40px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: center; padding-top: 28px; border-top: 1px solid var(--linea); }
-  .formatos p { color: var(--luna); max-width: 52em; }
-  @media (max-width: 760px) { .formatos { grid-template-columns: minmax(0, 1fr); } }
+  /* ---------------------------------------------------------------- Más que la corona: una foto con sus señales */
+  .escena { position: relative; }
+  .escena figure { margin: 0; }
+  .escena img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 13%, #000 90%, transparent); }
+  .senales { list-style: none; margin: 0; padding: 0; }
+  .senales p { color: var(--luna); }
+  @media (min-width: 901px) {
+    .escena { max-width: 2000px; margin-inline: auto; --izq: max(var(--margen), calc((100% - var(--ancho)) / 2)); }
+    .escena h2 { position: absolute; z-index: 1; left: var(--izq); top: 7%; }
+    .senales li { position: absolute; left: var(--izq); right: calc(100% - var(--x)); top: var(--y); }
+    .senales h3 { display: flex; align-items: center; gap: 18px; white-space: nowrap; margin-top: -0.6em; }
+    .senales h3::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--corona) 60%, transparent); }
+    .senales li::after { content: ""; position: absolute; right: -5px; top: -4px; width: 9px; height: 9px; border: 1px solid var(--corona); border-radius: 50%; }
+    .senales p { margin-top: 6px; max-width: 19em; color: #c3c8d4; }
+  }
+  @media (max-width: 900px) {
+    .escena h2 { padding: 0 var(--margen) 8px; }
+    .escena img { aspect-ratio: 1; object-position: 82% 50%; }
+    .senales { display: grid; gap: 22px; padding: 12px var(--margen) 0; }
+    .senales h3 { margin-bottom: 4px; }
+  }
+  .tambien { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(26px, 3.4vw, 44px) clamp(24px, 4vw, 56px); }
+  .tambien h3 { margin-bottom: 6px; }
+  .tambien p { color: var(--luna); max-width: 26em; }
 
-  /* ---------------------------------------------------------------- Cómo funciona */
-  .flujo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; counter-reset: paso; }
-  .pasos li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 12px; counter-increment: paso; }
-  .pasos li::before { content: counter(paso); font: 600 2.2rem/1 var(--display); color: var(--cobre); }
+  /* ---------------------------------------------------------------- Tres pasos */
+  .pasos { list-style: none; margin: 0 0 clamp(32px, 4vw, 52px); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(24px, 4vw, 56px); counter-reset: paso; }
+  .pasos li { display: grid; grid-template-columns: auto 1fr; gap: 16px; counter-increment: paso; }
+  .pasos li::before { content: counter(paso); font: 600 3.2rem/0.85 var(--display); color: var(--cobre); }
   .pasos h3 { margin-bottom: 6px; }
   .pasos p { color: var(--luna); }
-  .captura { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--linea); }
-  @media (max-width: 860px) { .flujo { grid-template-columns: minmax(0, 1fr); } }
+  .captura { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px var(--linea); }
+  #como .acciones { margin-top: 28px; }
+  @media (max-width: 860px) { .pasos { grid-template-columns: minmax(0, 1fr); } .pasos li { grid-template-columns: 2.2rem 1fr; } }
 
-  /* ---------------------------------------------------------------- Versiones */
-  .precios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
-  @media (max-width: 900px) { .precios { grid-template-columns: minmax(0, 1fr); max-width: 520px; } }
-  .plan { display: flex; flex-direction: column; gap: 20px; padding: 30px 28px; border: 1px solid var(--linea); border-radius: 10px; background: var(--noche-2); }
-  .plan.destacado { background: var(--noche-3); border-color: var(--cobre); position: relative; }
-  .plan.destacado .sello { position: absolute; top: -13px; left: 26px; background: var(--cobre); color: var(--cobre-tinta); font: 600 0.92rem/1 var(--display); letter-spacing: 0.03em; padding: 6px 12px; border-radius: 999px; }
-  .plan h3 { font-size: 1.8rem; }
-  .plan .para { color: var(--luna); margin-top: 6px; }
-  .precio { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .precio small { flex-basis: 100%; color: var(--luna); font-size: 0.95rem; line-height: 1.4; }
-  .precio b { font: 600 2.9rem/1 var(--display); font-variant-numeric: tabular-nums; }
-  .precio span { color: var(--luna); font-size: 0.98rem; }
-  .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; }
-  .plan li { padding-left: 24px; position: relative; color: #d6d8de; }
-  .plan li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle, #05070b 0 45%, var(--corona) 50% 62%, transparent 66%); }
-  .plan li.no { color: var(--luna-2); }
-  .plan li.no::before { background: none; border: 1px solid var(--luna-2); width: 9px; height: 9px; }
-  .plan .boton { width: 100%; }
-  .aviso-tienda { margin-top: 10px; color: var(--cobre-claro); min-height: 1.4em; }
-  .mejora { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: 22px 28px; border: 1px dashed var(--linea); border-radius: 10px; }
-  .mejora p { color: var(--luna); max-width: 62ch; }
-  .mejora p b { color: var(--corona); font-weight: 500; }
-  .condiciones { margin-top: 18px; color: var(--luna-2); font-size: 0.98rem; }
+  /* ---------------------------------------------------------------- Versiones: una tabla para comparar */
+  .tabla { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .tabla th, .tabla td { padding: 16px 22px; text-align: left; vertical-align: top; font-weight: 400; border-top: 1px solid var(--linea); }
+  .tabla tbody th { padding-left: 0; }
+  .tabla thead th, .tabla thead td { border-top: 0; padding-block: 28px; }
+  .tabla thead td { width: 31%; }
+  .tabla .mas { background: var(--noche-3); }
+  .tabla thead .mas { border-radius: 6px 6px 0 0; }
+  .tabla tbody tr:last-child .mas { border-radius: 0 0 6px 6px; }
+  .tabla td { color: var(--corona); }
+  .tabla td.a-medias { color: var(--luna); }
+  .tabla td.no { color: var(--luna-2); }
+  .plan { display: grid; gap: 14px; align-content: start; }
+  .plan b { font: 600 1.6rem/1 var(--display); }
+  .plan strong { font: 600 2.7rem/1 var(--display); }
+  .plan small { color: var(--luna); font-size: 0.95rem; line-height: 1.35; min-height: 2.7em; text-wrap: balance; }
+  .plan .boton { width: 100%; padding-inline: 12px; margin-top: 4px; }
+  .condiciones { margin-top: 26px; display: grid; gap: 8px; color: var(--luna); max-width: 46em; }
+  @media (max-width: 760px) {
+    /* tres columnas estrechas, con el nombre de cada fila encima */
+    .tabla, .tabla thead, .tabla tbody { display: block; }
+    .tabla tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tabla thead td { display: none; }
+    .tabla tbody tr { border-top: 1px solid var(--linea); }
+    .tabla th, .tabla td { border-top: 0; padding: 4px 8px 16px; font-size: 1rem; line-height: 1.35; }
+    .tabla thead th { padding: 18px 8px; }
+    .tabla tbody th { grid-column: 1 / -1; padding: 16px 8px 4px; color: var(--luna); }
+    .tabla .mas { background: none; }
+    .plan b { font-size: 1.25rem; }
+    .plan strong { font-size: 1.65rem; }
+    .plan small { font-size: 0.85rem; min-height: 5.4em; }
+    .plan .boton { padding: 12px 4px; font-size: 1rem; }
+    .plan .largo { display: none; }
+    .plan .corto { display: inline; }
+  }
 
-  /* ---------------------------------------------------------------- Requisitos y preguntas */
-  .dos { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); }
-  @media (max-width: 860px) { .dos { grid-template-columns: minmax(0, 1fr); } }
-  .flujo > *, .dos > *, .precios > *, .eleccion > * { min-width: 0; }
+  /* ---------------------------------------------------------------- Descarga */
+  .descargas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(28px, 5vw, 72px); }
+  @media (max-width: 960px) { .descargas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .descargas { grid-template-columns: minmax(0, 1fr); } }
+  .sistema { display: grid; gap: 16px; align-content: start; scroll-margin-top: calc(var(--barra) + 32px); }
+  .sistema h3 { font-size: 1.7rem; }
+  .sistema > p { color: var(--luna); }
+  .sistema .acciones { display: grid; }
+  .sistema details summary { font: 400 1.05rem/1.35 var(--texto); padding-block: 14px; }
+  .en-movil { display: grid; gap: 16px; justify-items: start; margin-bottom: 44px; padding: 24px; border-radius: 6px; background: var(--noche-3); }
+  .en-movil[hidden] { display: none; }
   .requisitos { display: grid; margin: 0; }
-  .requisitos div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 16px; padding-block: 14px; border-top: 1px solid var(--linea); }
-  .requisitos dt { color: var(--luna-2); }
+  .requisitos div { display: grid; grid-template-columns: 5.6rem 1fr; gap: 14px; padding-block: 11px; border-top: 1px solid var(--linea); }
+  .requisitos dt { color: var(--luna); }
   .requisitos dd { margin: 0; }
-  .mac { display: grid; gap: 14px; margin-top: 36px; padding: 26px; border: 1px solid var(--linea); border-radius: 10px; background: var(--noche-2); scroll-margin-top: 84px; }
-  .mac p { color: var(--luna); }
-  .mac .acciones { flex-direction: column; }
-  .mac .nota { font-size: 0.95rem; color: var(--luna-2); }
+
+  /* ---------------------------------------------------------------- Preguntas */
+  .dos { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 80px); }
+  @media (max-width: 860px) { .dos { grid-template-columns: minmax(0, 1fr); } }
+  .dos > *, .eleccion > *, .descargas > * { min-width: 0; }
+  .dos .cabeza { margin-bottom: 0; align-content: start; }
   details { border-top: 1px solid var(--linea); }
   details:last-of-type { border-bottom: 1px solid var(--linea); }
   summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding-block: 18px; font: 600 1.25rem/1.25 var(--display); }
+  summary:hover { color: var(--cobre-claro); }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font: 400 1.4rem/1 var(--texto); color: var(--cobre); }
-  details[open] summary::after { content: "−"; }
+  .dos summary::after, .sistema summary::after { content: "+"; font: 400 1.4rem/1 var(--texto); color: var(--cobre); }
+  .dos details[open] summary::after, .sistema details[open] summary::after { content: "−"; }
   details > div { padding-bottom: 20px; color: var(--luna); max-width: 62ch; display: grid; gap: 10px; }
   details ol { margin: 0; padding-left: 1.2em; }
 
   /* ---------------------------------------------------------------- Próximo eclipse y pie */
-  .proximo { border-top: 1px solid var(--linea); background: var(--noche-2); padding-block: 56px; }
-  .proximo .envoltura { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 48px; align-items: end; }
-  .proximo h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
-  .proximo .cuenta { color: var(--luna); margin-top: 10px; }
-  .proximo .cuenta b { color: var(--cobre-claro); font-weight: 500; font-variant-numeric: tabular-nums; }
-  .proximo .guias { display: grid; gap: 8px; margin: 0; }
-  @media (max-width: 760px) { .proximo .envoltura { grid-template-columns: minmax(0, 1fr); } }
+  .proximo { position: relative; overflow: hidden; display: grid; align-items: center; min-height: min(78svh, 680px); padding-block: 72px; }
+  .proximo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+  .proximo .envoltura { position: relative; width: 100%; }
+  .proximo .envoltura > div { max-width: 25rem; display: grid; gap: 18px; }
+  .proximo .cuenta { color: #c9cdd8; }
+  .proximo .cuenta b { color: var(--cobre-claro); font-weight: 500; }
+  .proximo .guias { display: grid; gap: 10px; justify-items: start; }
+  @media (max-width: 760px) {
+    .proximo { min-height: 0; padding-block: 88vw 0; }
+    .proximo > img { height: 100vw; bottom: auto; object-position: 74% 50%; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 60%, transparent 92%); mask-image: linear-gradient(transparent, #000 18%, #000 60%, transparent 92%); }
+  }
   footer { padding-block: 44px 56px; color: var(--luna-2); font-size: 0.95rem; }
   footer .envoltura { display: grid; gap: 18px; }
   footer .fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
@@ -473,8 +544,8 @@
 </style>
 <style>
   .pie-guias { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; padding: 0; font-size: 0.95rem; }
-  .pie-guias a { color: var(--gris, #9aa3b6); }
-  .pie-solo { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--gris-2, #717b90); }
+  .pie-guias a { color: var(--gris, #a4acbe); }
+  .pie-solo { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--gris-2, #747e93); }
 </style>
 </head>
 <body>
@@ -483,13 +554,22 @@
   <div class="envoltura">
     <a class="marca" href="#inicio"><img src="../img/icono.png" alt=""><span>Easy Corona</span></a>
     <nav aria-label="Sections">
-      <a href="#como">How it works</a>
       <a href="tutorial/">Tutorial</a>
       <a href="technical/">Under the hood</a>
       <a href="#versiones">Versions</a>
-      <a href="#preguntas">FAQ</a>
+      <a href="#preguntas">Questions</a>
       <a class="idioma" href="../" hreflang="es" lang="es" data-idioma="es">Español</a>
-      <a class="boton boton-principal" href="#descargar" data-enlace="descarga"><span class="si-cabe">Free download</span><span class="no-cabe">Download</span></a>
+      <details class="menu" id="menu">
+        <summary>Menu</summary>
+        <div>
+          <a href="tutorial/">Tutorial</a>
+          <a href="technical/">Under the hood</a>
+          <a href="#versiones">Versions</a>
+          <a href="#preguntas">Questions</a>
+          <a class="idioma" href="../" hreflang="es" lang="es" data-idioma="es">Español</a>
+        </div>
+      </details>
+      <a class="boton boton-principal" href="#descarga" data-enlace="descarga"><span class="si-cabe">Free download</span><span class="corto">Download</span></a>
     </nav>
   </div>
 </header>
@@ -526,10 +606,10 @@
           <h1>The corona you saw, in a single image.</h1>
           <p class="entradilla">Easy Corona merges your totality exposures into an HDR and brings out the filaments of the corona.</p>
           <div class="acciones" id="descargar">
-            <a class="boton boton-principal" href="#versiones" data-enlace="windows">Free download <small>Windows</small></a>
-            <a class="boton boton-secundario" href="#mac">Free download <small>Mac</small></a>
+            <a class="boton boton-principal" href="#descarga" data-enlace="descarga">Free download<span id="mi-sistema"></span></a>
+            <a class="boton boton-secundario" href="#mac" id="otro-sistema" hidden>For Mac</a>
           </div>
-          <p class="datos">Windows 10 and 11, macOS 15 or later. Version&nbsp;1.7.1.</p>
+          <p class="datos">For Windows 10 and 11, and macOS 15 or later. In English and Spanish.</p>
         </div>
         <p class="credito">Photo: zu2pic</p>
         <p class="seguir" aria-hidden="true">How it's done</p>
@@ -537,7 +617,6 @@
 
       <div class="fase" data-fase="1">
         <div>
-          <p class="paso">1/2000 to 1/4 s</p>
           <h2>Eleven exposures, none complete</h2>
           <p>The short ones keep the Moon's edge and the prominences; the long ones, the distant streamers.</p>
         </div>
@@ -552,7 +631,6 @@
       </div>
       <div class="fase" data-fase="2">
         <div>
-          <p class="paso">32-bit</p>
           <h2>A single HDR</h2>
           <p>Easy Corona aligns them on the corona and stacks them into one image with all the light, from the Moon's edge to the outer corona.</p>
         </div>
@@ -560,7 +638,6 @@
       </div>
       <div class="fase" data-fase="3">
         <div>
-          <p class="paso">Enhancement</p>
           <h2>The filaments, revealed</h2>
           <p>The filters bring out detail that no single photo showed. You choose how much, with a few sliders and the live preview.</p>
         </div>
@@ -568,9 +645,8 @@
       </div>
       <div class="fase" data-fase="4">
         <div>
-          <p class="paso">Premium+</p>
           <h2>Every filter on its own layer</h2>
-          <p>Open it in Photoshop with each filter and each pass on its own layer, with their masks, to finish it your way.</p>
+          <p>With Premium+ you open it in Photoshop with each filter and each pass on its own layer, with their masks, to finish it your way.</p>
         </div>
         <ul class="rejilla-capas solo-sin-3d">
           <li><img src="../img/3d/capa_detalle.jpg" alt="" loading="lazy" width="768" height="768"><span>Fine detail</span></li>
@@ -581,7 +657,7 @@
       <div class="fase" data-fase="5">
         <div>
           <h2>Try it with your photos</h2>
-          <p>The free version does everything, at 1200 px and with a watermark. When you see your corona, you choose.</p>
+          <p>The free version does everything, at 1200 px and with a watermark.</p>
           <div class="acciones">
             <a class="boton boton-principal" href="#versiones" data-enlace="descarga">Free download</a>
             <a class="boton boton-secundario" href="#versiones">See the versions</a>
@@ -594,208 +670,196 @@
   <section class="bloque" id="antes" aria-labelledby="t-antes">
     <div class="envoltura">
       <div class="cabeza">
-        <h2 id="t-antes">Move the line</h2>
-        <p class="entradilla">The same HDR: on the left, as it comes out of the stacking; on the right, with Easy Corona.</p>
+        <h2 id="t-antes">The same HDR, before and after</h2>
       </div>
-      <div class="comparador" id="comparador">
-        <img src="../img/antes.jpg" alt="The eclipse HDR without enhancement: the corona is a white halo without detail" loading="lazy" width="1600" height="1000">
-        <img class="despues" src="../img/despues.jpg" alt="The same HDR with Easy Corona: the filaments of the corona, the prominences, the earthshine on the Moon, the stars and the blue sky" loading="lazy" width="1600" height="1000">
-        <span class="rotulo izq">HDR as is</span>
-        <span class="rotulo der">With Easy Corona</span>
-        <input type="range" id="comparar" min="0" max="100" value="50" step="0.5" aria-label="Position of the line between before and after">
-        <span class="raya" aria-hidden="true"></span>
-        <span class="asa" aria-hidden="true"></span>
-      </div>
-      <p class="pie">Photo: zu2pic, at 600 mm, with earthshine, prominences and stars (beta).</p>
     </div>
+    <div class="comparador" id="comparador">
+      <img src="../img/antes.jpg" alt="The eclipse HDR without enhancement: the corona is a white halo without detail" loading="lazy" width="1600" height="1000">
+      <img class="despues" src="../img/despues.jpg" alt="The same HDR with Easy Corona: the filaments of the corona, the prominences, the earthshine on the Moon, the stars and the blue sky" loading="lazy" width="1600" height="1000">
+      <input type="range" id="comparar" min="0" max="100" value="50" step="0.5" aria-label="Position of the line between before and after">
+      <span class="raya" aria-hidden="true"></span>
+      <span class="asa" aria-hidden="true"></span>
+    </div>
+    <div class="envoltura"><p class="lados"><span>As it comes out of the stacking</span><span>With Easy Corona</span></p></div>
   </section>
 
-  <section class="bloque" id="estilos" aria-labelledby="t-estilos" style="padding-top:0">
+  <section class="bloque" id="estilos" aria-labelledby="t-estilos">
     <div class="envoltura eleccion">
       <div>
         <div class="cabeza">
           <h2 id="t-estilos">Choose the color and the enhancement</h2>
-          <p class="entradilla">Just like in the app: two clicks, then you fine-tune it with the sliders.</p>
+          <p class="entradilla">Just like in the app. Then you fine-tune it with the sliders.</p>
         </div>
         <div class="controles" id="controles-estilo">
-          <div class="grupo">
-            <span id="t-color">Color</span>
-            <div class="segmentos" role="group" aria-labelledby="t-color">
-              <button type="button" data-color="neutra" aria-pressed="false">Neutral corona</button>
-              <button type="button" data-color="color" aria-pressed="true">Original color</button>
-            </div>
+          <div class="colores" role="group" aria-label="Color">
+            <button type="button" data-color="neutra" aria-pressed="false"><img src="../img/estilos/neutra_medio.jpg" alt="" loading="lazy" width="900" height="900">Neutral corona</button>
+            <button type="button" data-color="color" aria-pressed="true"><img src="../img/estilos/color_medio.jpg" alt="" loading="lazy" width="900" height="900">Original color</button>
+            <button type="button" data-color="mia" aria-pressed="false"><img src="../img/estilos/mi_version_1_5.jpg" alt="" loading="lazy" width="900" height="900">My version</button>
           </div>
-          <div class="grupo">
-            <span id="t-realce">Enhancement</span>
-            <div class="segmentos" role="group" aria-labelledby="t-realce">
-              <button type="button" data-nivel="bajo" aria-pressed="false">Low</button>
-              <button type="button" data-nivel="medio" aria-pressed="false">Medium</button>
-              <button type="button" data-nivel="alto" aria-pressed="true">High</button>
-            </div>
+          <div class="realce">
+            <label for="realce">Enhancement</label>
+            <input type="range" id="realce" min="0" max="2" step="1" value="2">
+            <p class="niveles" id="niveles" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span></p>
           </div>
-          <button type="button" class="mia" id="ver-mia" aria-pressed="false">Or see my version</button>
         </div>
       </div>
       <figure class="muestra">
         <img id="estilo-img" src="../img/estilos/color_alto.jpg" width="900" height="900" loading="lazy" alt="The corona in its original color, orange; the gray Moon with its maria, with very marked streamers far from the Sun">
-        <figcaption id="estilo-pie">Straight out of Easy Corona. Photo: zu2pic.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="bloque" id="extras" aria-labelledby="t-extras" style="padding-top:0">
-    <div class="envoltura">
-      <div class="cabeza">
-        <h2 id="t-extras">And more</h2>
-      </div>
-      <ul class="extras">
-        <li><figure><img src="../img/tecnica/z_corta.jpg" alt="A pink prominence on the Moon's edge, in one of the fastest photos" loading="lazy" width="560" height="560"><figcaption><h3>Sharp prominences</h3><span>The fast photos are stacked separately and added with their color, with no ghosts on the Moon's edge.</span></figcaption></figure></li>
-        <li><figure><img src="../img/tecnica/luna_4.jpg" alt="The Moon lit by the Earth, with its maria, inside the corona" loading="lazy" width="560" height="560"><figcaption><h3>The Moon with its maria</h3><span>Earthshine, from your long photos or from the HDR itself.</span></figcaption></figure></li>
-        <li><figure><img src="../img/tecnica/estrellas_2.jpg" alt="Clean stars in the blue sky of the eclipse" loading="lazy" width="540" height="540"><figcaption><h3>Clean stars (beta)</h3><span>It removes the dark ring the filters leave around them, or removes them all.</span></figcaption></figure></li>
-        <li><figure><img class="arriba" src="../img/portada/informe_en.jpg" alt="The “Report on the photos and the HDR” window with the exposures, the range and how much of the Moon's edge is clipped" loading="lazy" width="940" height="740"><figcaption><h3>Are my photos good?</h3><span>Before making the HDR it tells you which exposures you have and which ones are burnt out.</span></figcaption></figure></li>
-        <li><figure><img class="arriba" src="../img/portada/redes_en.jpg" alt="The “Export for social media” window with the square, portrait, story and landscape crops" loading="lazy" width="920" height="510"><figcaption><h3>For social media and PixInsight</h3><span>Crops with the Moon in the center, and the HDR as a 32-bit FITS.</span></figcaption></figure></li>
-        <li><figure><img class="esquina" src="../img/tutorial/en_practica.jpg" alt="The “Practice photos” window: the RAW files of the 2026 eclipse or the ready-made HDR" loading="lazy" width="622" height="396"><figcaption><h3>Practice photos</h3><span>A real eclipse, as RAW files, to learn before using your own.</span></figcaption></figure></li>
+  <section class="bloque" id="extras" aria-labelledby="t-extras">
+    <div class="escena">
+      <h2 id="t-extras">More than the corona</h2>
+      <figure><img src="../img/portada/mas_2400.jpg" srcset="../img/portada/mas_1200.jpg 1200w, ../img/portada/mas_2400.jpg 2400w" sizes="(max-width: 900px) 200vw, 100vw" alt="Totality in 2026 processed with Easy Corona: the Moon with its maria, a pink prominence on the left edge and stars in the blue sky" loading="lazy" width="2400" height="1200"></figure>
+      <ul class="senales">
+        <li style="--x: 55%; --y: 33.2%"><h3>Prominences</h3><p>Stacked separately, from the fastest photos, and added with their color.</p></li>
+        <li style="--x: 64%; --y: 55%"><h3>The Moon with its maria</h3><p>Earthshine, from your long photos or from the HDR itself.</p></li>
+        <li style="--x: 57.6%; --y: 82.6%"><h3>Stars (beta)</h3><p>Without the dark ring the filters leave. Or none at all, if you prefer.</p></li>
       </ul>
-      <div class="formatos">
-        <p>Reads RAW files from Canon, Nikon, Sony, Fujifilm, Panasonic, Olympus, Pentax and DNG, FITS from astronomy cameras, JPG and PNG, with darks, bias and flats. It removes satellites and hot pixels, rounds the Moon when it is flattened near the horizon and merges two focal lengths (beta). In English and Spanish.</p>
-        <a class="boton boton-secundario" href="technical/">Under the hood</a>
-      </div>
+    </div>
+    <div class="envoltura">
+      <ul class="tambien">
+        <li><h3>Are my photos good?</h3><p>Before making the HDR it tells you which exposures you have and which ones are burnt out.</p></li>
+        <li><h3>No satellites or hot pixels</h3><p>It removes them for you. It also uses your darks, bias and flats.</p></li>
+        <li><h3>Two focal lengths in one (beta)</h3><p>It merges what you shot at two focal lengths into one image.</p></li>
+        <li><h3>A round Moon</h3><p>It corrects the flattened Moon of eclipses near the horizon.</p></li>
+        <li><h3>For social media and PixInsight</h3><p>Crops with the Moon in the center, and the HDR as a 32-bit FITS.</p></li>
+        <li><h3>Practice photos</h3><p>A real eclipse, as RAW files, in case you don't have yours yet.</p></li>
+      </ul>
     </div>
   </section>
 
-  <section class="bloque" id="como" aria-labelledby="t-como" style="padding-top:0">
-    <div class="envoltura flujo">
-      <div>
-        <div class="cabeza">
-          <h2 id="t-como">From the memory card to the corona</h2>
-        </div>
-        <ol class="pasos">
-          <li><div><h3>Add the photo folder</h3><p>It groups them by exposure and sets aside the ones from the partial phases.</p></div></li>
-          <li><div><h3>Create the HDR in one click</h3><p>If you already have an HDR from another program, start at step 3.</p></div></li>
-          <li><div><h3>Adjust and save</h3><p>16- or 32-bit TIFF, PNG or JPEG, or in Photoshop with layers.</p></div></li>
-        </ol>
-        <p style="margin-top:30px"><a class="boton boton-secundario" href="tutorial/">Step-by-step tutorial</a></p>
-      </div>
-      <img class="captura" src="../img/app_en.jpg" alt="The Easy Corona window in simple mode: «Choose the enhancement», with the color (neutral corona or original color) and the enhancement (high, medium or low), the sliders and the eclipse preview on the right" loading="lazy" width="1600" height="950">
-    </div>
-  </section>
-
-  <section class="bloque" id="versiones" aria-labelledby="t-versiones" style="padding-top:0">
+  <section class="bloque" id="como" aria-labelledby="t-como">
     <div class="envoltura">
       <div class="cabeza">
-        <h2 id="t-versiones">Try it free with your photos</h2>
-        <p class="entradilla">The free version does everything at reduced resolution. When you see your corona, choose yours.</p>
+        <h2 id="t-como">From the memory card to the corona</h2>
       </div>
-      <div class="precios">
-        <article class="plan">
-          <div><h3>Free</h3><p class="para">To try it with your photos.</p></div>
-          <p class="precio"><b>€0</b></p>
-          <ul>
-            <li>Every feature, to see the result</li>
-            <li>Images at 1200 px, with a watermark</li>
-            <li>Practice photos by zu2pic, if you don't have yours yet</li>
-            <li class="no">Doesn't save or export images</li>
-          </ul>
-          <a class="boton boton-secundario" href="#versiones" data-enlace="descarga">Free download</a>
-        </article>
-        <article class="plan">
-          <div><h3>Premium</h3><p class="para">To get your corona in one click.</p></div>
-          <p class="precio"><b>€19.99</b><span>one-time payment</span><small>+ tax, based on your country (€24.19 in Spain with VAT)</small></p>
-          <ul>
-            <li>Create the HDR at full resolution</li>
-            <li>Automatic enhancement with the Simple mode</li>
-            <li>Saves as TIFF, PNG and JPEG</li>
-            <li>Crops for social media and the HDR as FITS</li>
-            <li class="no">Advanced mode for viewing only</li>
-            <li class="no">No presets</li>
-            <li class="no">Photoshop panel to try out, with a watermark</li>
-          </ul>
-          <a class="boton boton-secundario" href="#versiones" data-enlace="premium">Buy Premium</a>
-        </article>
-        <article class="plan destacado">
-          <p class="sello">The full one</p>
-          <div><h3>Premium+</h3><p class="para">For those who want to control every step.</p></div>
-          <p class="precio"><b>€49.99</b><span>one-time payment</span><small>+ tax, based on your country (€60.49 in Spain with VAT)</small></p>
-          <ul>
-            <li>Everything in Premium</li>
-            <li>Full Advanced mode: MGN, WOW, NAFE, FNRGF, enhancement passes, color and Moon</li>
-            <li>Presets: save your settings and share them</li>
-            <li>Photoshop: the result with layers and the Easy Corona panel</li>
-          </ul>
-          <a class="boton boton-principal" href="#versiones" data-enlace="premium_plus">Buy Premium+</a>
-        </article>
+      <ol class="pasos">
+        <li><div><h3>Add the photo folder</h3><p>It groups them by exposure and sets aside the ones from the partial phases.</p></div></li>
+        <li><div><h3>Create the HDR in one click</h3><p>If you already have one from another program, skip this step.</p></div></li>
+        <li><div><h3>Adjust and save</h3><p>As TIFF, PNG or JPEG, or in Photoshop with layers.</p></div></li>
+      </ol>
+      <picture><source media="(max-width: 640px)" srcset="../img/portada/app_movil_en.jpg" width="732" height="702"><img class="captura" src="../img/app_en.jpg" alt="The Easy Corona window in simple mode: “Choose the enhancement”, with the color (neutral corona or original color) and the enhancement (high, medium or low), the sliders and the eclipse preview on the right" loading="lazy" width="1600" height="950"></picture>
+      <div class="acciones">
+        <a class="boton boton-secundario" href="tutorial/">Step-by-step tutorial</a>
+        <a class="boton boton-secundario" href="technical/">Under the hood</a>
+        <a class="boton boton-secundario" data-enlace="videos" hidden>Video tutorials</a>
       </div>
-      <p class="aviso-tienda" id="aviso-tienda" role="status"></p>
-      <div class="mejora">
-        <p><b>Already have Premium?</b> Move up to Premium+ by paying only the difference: <b>€30.00</b> + tax (€36.30 in Spain with VAT). In the app: License menu → Upgrade to Premium+.</p>
-        <a class="boton boton-secundario" href="upgrade/?desde=premium">Upgrade to Premium+</a>
-      </div>
-      <p class="condiciones">One app for the three versions: it downloads for free and, when you buy, it is activated with the key you receive by email. License for one computer, with one year of updates.</p>
     </div>
   </section>
 
-  <section class="bloque" id="preguntas" aria-labelledby="t-preguntas" style="padding-top:0">
-    <div class="envoltura dos">
-      <div>
-        <div class="cabeza">
-          <h2 id="t-preguntas">Before you download</h2>
+  <section class="bloque" id="versiones" aria-labelledby="t-versiones">
+    <div class="envoltura">
+      <div class="cabeza">
+        <h2 id="t-versiones">Try it free. Pay if you like it.</h2>
+      </div>
+      <table class="tabla" role="table" aria-labelledby="t-versiones">
+        <thead role="rowgroup">
+          <tr role="row">
+            <td role="cell"></td>
+            <th role="columnheader" scope="col"><div class="plan"><b>Free</b><strong>€0</strong><small>To try it with your photos</small><a class="boton boton-secundario" href="#descarga" data-enlace="descarga"><span class="largo">Free download</span><span class="corto">Download</span></a></div></th>
+            <th role="columnheader" scope="col"><div class="plan"><b>Premium</b><strong>€19.99</strong><small>+ tax, based on your country (€24.19 in Spain with VAT)</small><a class="boton boton-secundario" data-enlace="premium" aria-label="Buy Premium">Buy<span class="largo"> Premium</span></a></div></th>
+            <th role="columnheader" scope="col" class="mas"><div class="plan"><b>Premium+</b><strong>€49.99</strong><small>+ tax, based on your country (€60.49 in Spain with VAT)</small><a class="boton boton-principal" data-enlace="premium_plus" aria-label="Buy Premium+">Buy<span class="largo"> Premium+</span></a></div></th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">Create the HDR and enhance it</th><td role="cell" class="a-medias">At 1200 px, with a watermark</td><td role="cell">At full size</td><td role="cell" class="mas">At full size</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Save as TIFF, PNG, JPEG and FITS</th><td role="cell" class="no">No</td><td role="cell">Yes</td><td role="cell" class="mas">Yes</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Advanced mode: MGN, WOW, NAFE, FNRGF, passes, color and Moon</th><td role="cell" class="a-medias">To try out</td><td role="cell" class="a-medias">For viewing only</td><td role="cell" class="mas">Yes</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Presets: save your settings and share them</th><td role="cell" class="a-medias">To try out</td><td role="cell" class="no">No</td><td role="cell" class="mas">Yes</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Photoshop: result in layers and its own panel</th><td role="cell" class="a-medias">To try out</td><td role="cell" class="a-medias">To try out</td><td role="cell" class="mas">Yes</td></tr>
+        </tbody>
+      </table>
+      <div class="condiciones">
+        <p>One-time payment, for one computer, with one year of updates.</p>
+        <p>Already have Premium? <a href="upgrade/?desde=premium">Move up to Premium+</a> for the difference: €30.00 + tax (€36.30 in Spain with VAT).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="descarga" aria-labelledby="t-descarga">
+    <div class="envoltura">
+      <div class="cabeza">
+        <h2 id="t-descarga">Download Easy Corona</h2>
+        <p class="entradilla">It is the same app for the three versions. If you buy it, you activate it with the key you receive by email.</p>
+      </div>
+      <div class="en-movil" id="en-movil" hidden>
+        <p>Easy Corona is installed on a computer. Send yourself the link and open it there.</p>
+        <button type="button" class="boton boton-principal" id="mandar">Send me the link</button>
+      </div>
+      <div class="descargas">
+        <div class="sistema" id="windows">
+          <h3>Windows</h3>
+          <p>64-bit Windows 10 or 11.</p>
+          <div class="acciones"><a class="boton boton-principal" data-enlace="windows">Download for Windows</a></div>
+          <details>
+            <summary>If it says “Windows protected your PC”</summary>
+            <div><p>It is the usual warning for new programs from small developers. Click <b>More info</b> and then <b>Run anyway</b>.</p></div>
+          </details>
         </div>
-        <dl class="requisitos">
-          <div><dt>System</dt><dd>64-bit Windows 10 or 11, or macOS 15 Sequoia or later (Mac with Apple silicon or Intel)</dd></div>
-          <div><dt>Memory</dt><dd>16 GB recommended for 24–26 Mpx photos (with 8 GB it runs slower)</dd></div>
-          <div><dt>Disk</dt><dd>500 MB for the app and several GB free while the HDR is created</dd></div>
-          <div><dt>Photoshop</dt><dd>Optional, for the Premium+ panel: Photoshop 2023 or later</dd></div>
-          <div><dt>Internet</dt><dd>Only to activate the license, once. Everything is processed on your computer</dd></div>
-        </dl>
-        <div class="mac" id="mac">
-          <h3>Easy Corona for Mac</h3>
-          <p>For macOS 15 Sequoia or later. There is a download for each type of Mac: check it in the Apple menu → <b>About This Mac</b>.</p>
+        <div class="sistema" id="mac">
+          <h3>Mac</h3>
+          <p>macOS 15 Sequoia or later. The Apple menu shows your type of Mac, in <b>About This Mac</b>.</p>
           <div class="acciones">
-            <a class="boton boton-principal" href="#mac" data-enlace="mac_apple">Mac with Apple silicon <small>M1 or later</small></a>
-            <a class="boton boton-secundario" href="#mac" data-enlace="mac_intel">Mac with Intel processor</a>
+            <a class="boton boton-principal" data-enlace="mac_apple">Apple silicon <small>M1 or later</small></a>
+            <a class="boton boton-secundario" data-enlace="mac_intel">Intel processor</a>
           </div>
-          <p class="nota">Open the .dmg and drag EasyCorona to Applications. The first time, macOS asks for permission to open it (see “macOS won't open the app” in the FAQ).</p>
+          <details>
+            <summary>If macOS won't open it</summary>
+            <div>
+              <p>It only happens the first time, because it is a new program from a small developer.</p>
+              <ol><li>Close the warning without moving it to the Trash.</li><li>Go to <b>System Settings → Privacy &amp; Security</b>.</li><li>At the bottom, click <b>Open Anyway</b> and confirm with your password.</li></ol>
+            </div>
+          </details>
         </div>
+        <div class="sistema">
+          <h3>What you need</h3>
+          <dl class="requisitos">
+            <div><dt>Photos</dt><dd>RAW from Canon, Nikon, Sony, Fujifilm, Panasonic, Olympus, Pentax or DNG; FITS, TIFF, JPG or PNG</dd></div>
+            <div><dt>Memory</dt><dd>16 GB; with 8 GB it runs slower</dd></div>
+            <div><dt>Disk</dt><dd>500 MB, and several GB free while it creates the HDR</dd></div>
+            <div><dt>Photoshop</dt><dd>Optional, 2023 or later</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="preguntas" aria-labelledby="t-preguntas">
+    <div class="envoltura dos">
+      <div class="cabeza">
+        <h2 id="t-preguntas">Questions</h2>
+        <p class="entradilla">Have another one? Write to me: the <a href="#contacto">email</a> is at the bottom of the page.</p>
       </div>
       <div>
         <details>
           <summary>What photos do I need?</summary>
-          <div><p>A series of exposures of totality, in RAW, FITS or TIFF, ideally on a tripod and from 1/4000 s to 1 s. The more photos of each exposure, the less noise. An HDR already made in another program also works.</p></div>
+          <div><p>A series of exposures of totality, ideally in RAW and on a tripod, from 1/4000 s to 1 s. The more photos of each exposure, the less noise. An HDR already made in another program also works.</p></div>
         </details>
         <details>
-          <summary>Windows says “Windows protected your PC”</summary>
-          <div>
-            <p>It is the usual warning for new programs from small developers. To install:</p>
-            <ol><li>Click <b>More info</b>.</li><li>Click <b>Run anyway</b>.</li></ol>
-          </div>
+          <summary>Does it send my photos anywhere?</summary>
+          <div><p>No, your photos never leave your computer. The app only connects to activate the license and to check for a new version, as the <a href="legal/privacy.html">privacy policy</a> explains.</p></div>
         </details>
         <details>
-          <summary>macOS won't open the app</summary>
+          <summary>Does it work with Photoshop?</summary>
           <div>
-            <p>The first time, macOS warns that it couldn't verify Easy Corona, because it is a new program from a small developer. To open it:</p>
-            <ol><li>Close the warning without moving it to the Trash.</li><li>Go to <b>System Settings → Privacy &amp; Security</b>.</li><li>At the bottom it will say that EasyCorona was blocked: click <b>Open Anyway</b> and confirm with your password.</li></ol>
-            <p>It is only needed the first time.</p>
+            <p>With Premium+, yes, in two ways. <b>Open in Photoshop with layers</b> opens your result with each filter on its own layer, with their masks. And the <b>Easy Corona panel</b> makes the HDR and applies the filters without leaving Photoshop, with the app open. You install it from the <b>Project → Install the Photoshop panel</b> menu.</p>
+            <p>With the free version and Premium you can try it at 1400 px at most, with a watermark.</p>
           </div>
         </details>
         <details>
           <summary>How do I activate the license?</summary>
-          <div><p>After the purchase you receive a key by email. In the app: <b>License → Activate license</b> menu and paste the key. The first time it needs internet; after that it works offline.</p></div>
+          <div><p>After the purchase you receive a key by email. In the app, go to <b>License → Activate license</b> and paste it. It needs internet only that time.</p></div>
         </details>
         <details>
           <summary>Can I use it on two computers?</summary>
-          <div><p>Each license is for one computer. If you change computers, go to <b>License → Deactivate on this computer…</b> on the old one and activate it on the new one. If you no longer have the old one, write to me.</p></div>
+          <div><p>Each license is for one computer. If you change, go to <b>License → Deactivate on this computer…</b> on the old one and activate it on the new one. If you no longer have the old one, write to me.</p></div>
         </details>
         <details>
           <summary>What happens when the year of updates ends?</summary>
-          <div><p>The app keeps working forever with the last version included. Only new versions released afterwards may ask for a renewal.</p></div>
-        </details>
-        <details>
-          <summary>Does it work with Photoshop?</summary>
-          <div><p>With Premium+, yes. <b>Open in Photoshop with layers</b> opens your result with each filter and each pass on its own “Linear Light” layer, and the chromosphere, earthshine and stars with their masks, to retouch them as you like. And the <b>Easy Corona panel</b> (in the app: <b>Project → Install the Photoshop panel</b>) makes the HDR, enhances it and applies each filter to the open image without leaving Photoshop; Easy Corona has to be open. Photoshop 2023 or later, on Windows and Mac. With the free version or Premium you can try it in low quality (1400 px at most) with a watermark.</p></div>
-        </details>
-        <details>
-          <summary>Does it send my photos anywhere?</summary>
-          <div><p>No. All the processing happens on your computer and your photos never leave it. The app only connects to activate the license and to check for a new version (see the <a href="legal/privacy.html">privacy policy</a>).</p></div>
+          <div><p>The app keeps working forever with the last version included. Only versions released afterwards may ask for a renewal.</p></div>
         </details>
         <details>
           <summary>What if I'm not convinced?</summary>
@@ -806,17 +870,18 @@
   </section>
 
   <aside class="proximo" aria-labelledby="t-proximo">
+    <img src="../img/portada/cierre.jpg" alt="" loading="lazy" width="1800" height="1000">
     <div class="envoltura">
       <div>
-        <h2 id="t-proximo">Total eclipse of August 2, 2027</h2>
-        <p class="cuenta" id="cuenta">The path of totality crosses southern Spain, North Africa and Egypt.</p>
+        <h2 id="t-proximo">The next one: August 2, 2027</h2>
+        <p class="cuenta" id="cuenta">Totality crosses southern Spain, North Africa and Egypt.</p>
+        <p class="guias"><a href="guides/photograph-total-eclipse-2027/">How to photograph it</a> <a href="guides/process-eclipse-photos/">How to process total eclipse photos</a></p>
       </div>
-      <p class="guias"><a href="guides/photograph-total-eclipse-2027/">How to photograph the 2027 eclipse</a> <a href="guides/process-eclipse-photos/">How to process total eclipse photos</a></p>
     </div>
   </aside>
 </main>
 
-<footer>
+<footer id="contacto">
   <div class="envoltura">
     <div class="fila">
       <p>Easy Corona © 2026 Iker Zubizarreta · Contact: <span class="correo">zu3run@gmail.com</span> · Photoshop is a trademark of Adobe</p>
@@ -826,100 +891,111 @@
       </nav>
     </div>
     <p>Easy Corona uses EclipseTools, by Samuli Vuorinen (MIT license), and other open-source libraries. This site uses <a href="../js/three/LICENSE.txt">three.js</a> (MIT license).</p>
-  </div>
-<nav class="pie-guias" aria-label="Guides"><span>Guides:</span><a href="../en/guides/photograph-total-eclipse-2027/">Photographing the 2027 eclipse</a><a href="../en/guides/process-eclipse-photos/">Processing eclipse photos</a></nav>
+  <nav class="pie-guias" aria-label="Guides"><span>Guides:</span><a href="../en/guides/photograph-total-eclipse-2027/">Photographing the 2027 eclipse</a><a href="../en/guides/process-eclipse-photos/">Processing eclipse photos</a></nav>
+</div>
 </footer>
 
 <script>
-  // Store and download links (the same as on the Spanish page, with the store in English).
+  // Enlaces de la descarga, la tienda y los vídeos. Sin dirección, el botón no se enseña.
   const ENLACES = {
     windows: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.1/EasyCorona_Instalador_1.7.1.exe",
     mac_apple: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.2/EasyCorona_1.7.2_mac_arm64.dmg",
     mac_intel: "https://github.com/zu2pic/zu2pic.github.io/releases/download/v1.7.2/EasyCorona_1.7.2_mac_x86_64.dmg",
     premium: "https://buy.stripe.com/8x2eVe9Q7eXH8QddbUbo401?locale=en&client_reference_id=en",
     premium_plus: "https://buy.stripe.com/14AcN63rJeXH0jH0p8bo402?locale=en&client_reference_id=en",
+    videos: "",   // cuando los vídeos sean públicos: https://www.youtube.com/@EasyCorona
   };
-  // "Free download" (bar and free version): the Windows installer or, from a Mac, the Mac box
-  // (there are two downloads and the browser can't tell whether the Mac is Apple or Intel).
-  ENLACES.descarga = /Macintosh|Mac OS X/.test(navigator.userAgent) ? "#mac" : ENLACES.windows;
+  // «Descargar gratis»: en Windows, el instalador; en un Mac, sus dos descargas (el navegador no sabe si es Apple o Intel);
+  // en un móvil o en otro sistema, la sección de la descarga. El iPad dice ser un Mac: se le nota en que es táctil.
+  const UA = navigator.userAgent;
+  const movil = /Android|iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  const sistema = movil ? "" : /Windows/.test(UA) ? "Windows" : /Macintosh/.test(UA) ? "Mac" : "";
+  ENLACES.descarga = sistema === "Windows" ? ENLACES.windows : sistema === "Mac" ? "#mac" : "#descarga";
+  document.querySelectorAll("[data-enlace]").forEach((a) => {
+    const url = ENLACES[a.dataset.enlace];
+    a.hidden = !url;
+    if (url) a.href = url;
+  });
+  // Portada: el botón grande, para el sistema de quien mira; el otro, al lado
+  const otro = document.getElementById("otro-sistema");
+  document.getElementById("mi-sistema").textContent = sistema && ` for ${sistema}`;
+  otro.hidden = !sistema;
+  if (sistema === "Mac") { otro.textContent = "For Windows"; otro.href = ENLACES.windows; }
+  // En un móvil no se puede instalar: que se mande el enlace
+  if (movil) {
+    document.getElementById("en-movil").hidden = false;
+    const mandar = document.getElementById("mandar"), datos = { title: "Easy Corona", url: location.href.split(/[?#]/)[0] };
+    mandar.addEventListener("click", async () => {
+      try {
+        if (navigator.share) return await navigator.share(datos);
+        await navigator.clipboard.writeText(datos.url);
+        mandar.textContent = "Link copied";
+      } catch (e) {}
+    });
+  }
+
   try { localStorage.setItem("easycorona_idioma", "en"); } catch (e) {}
   document.querySelectorAll("[data-idioma]").forEach((a) => a.addEventListener("click", () => {
     try { localStorage.setItem("easycorona_idioma", a.dataset.idioma); } catch (e) {}
   }));
+  // El menú del móvil se cierra al elegir, al tocar fuera o con Escape
+  const menu = document.getElementById("menu");
+  document.addEventListener("click", (ev) => { if (menu.open && (!menu.contains(ev.target) || ev.target.closest("a"))) menu.open = false; });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") menu.open = false; });
 
-  const aviso = document.getElementById("aviso-tienda");
-  document.querySelectorAll("[data-enlace]").forEach((a) => {
-    const url = ENLACES[a.dataset.enlace];
-    if (url) {
-      a.href = url;
-      return;
-    }
-    a.addEventListener("click", (ev) => {
-      ev.preventDefault();
-      aviso.textContent = a.dataset.enlace === "descarga"
-        ? "The download will be available very soon."
-        : "The store opens very soon.";
-      document.getElementById("versiones").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
-
-  // The 3D cover (three.js, in ../js/three/): only if the <head> decided so
+  // La portada en 3D (three.js, en js/three/): solo si el <head> lo decidió
   if (document.documentElement.classList.contains("con-3d")) {
     import("../js/corona3d.js").catch(() => document.documentElement.classList.remove("con-3d"));
   }
 
-  // Before / after
+  // Antes / después
   const comparador = document.getElementById("comparador");
   const deslizador = document.getElementById("comparar");
   const mover = () => comparador.style.setProperty("--pos", deslizador.value + "%");
   deslizador.addEventListener("input", mover);
   mover();
 
-  // Color and enhancement: the six images of the app's looks (and mine)
+  // Color y realce: las seis imágenes de los estilos de la app, y la mía
   (() => {
     const img = document.getElementById("estilo-img");
-    const pie = document.getElementById("estilo-pie");
-    const mia = document.getElementById("ver-mia");
-    const botones = document.querySelectorAll("#controles-estilo [data-color], #controles-estilo [data-nivel]");
+    const realce = document.getElementById("realce");
+    const rotulos = [...document.getElementById("niveles").children];
+    const botones = document.querySelectorAll("#controles-estilo [data-color]");
+    const NIVELES = ["bajo", "medio", "alto"];
     const ALT = {
-      neutra: "The white corona over a blue sky; the gray Moon with its maria",
+      neutra: "The white corona on a blue sky; the gray Moon with its maria",
       color: "The corona in its original color, orange; the gray Moon with its maria",
-      bajo: ", with barely enhanced streamers", medio: ", with enhanced streamers", alto: ", with very marked streamers far from the Sun",
+      mia: "The corona of the 2026 eclipse in its own color, orange and cream, with streamers marked out to the edge, a red prominence and the Moon with its maria",
+      bajo: ", with the streamers barely enhanced", medio: ", with the streamers enhanced", alto: ", with very marked streamers far from the Sun",
     };
-    let color = "color", nivel = "alto";
-    const poner = (verMia) => {
-      botones.forEach((b) => b.setAttribute("aria-pressed", String(!verMia && (b.dataset.color === color || b.dataset.nivel === nivel))));
-      mia.setAttribute("aria-pressed", String(verMia));
-      if (verMia) {
-        img.src = "../img/estilos/mi_version_1_5.jpg";
-        img.alt = "The corona of the 2026 eclipse in color, orange and cream, streamers marked to the edge, a red prominence and the Moon with its maria";
-        pie.textContent = "My version. Photo: zu2pic.";
-      } else {
-        img.src = `../img/estilos/${color}_${nivel}.jpg`;
-        img.alt = ALT[color] + ALT[nivel];
-        pie.textContent = "Straight out of Easy Corona. Photo: zu2pic.";
-      }
+    const archivo = (c, n) => c === "mia" ? "../img/estilos/mi_version_1_5.jpg" : `../img/estilos/${c}_${n}.jpg`;
+    let color = "color";
+    const poner = () => {
+      const n = NIVELES[realce.value], mia = color === "mia";
+      botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.color === color)));
+      rotulos.forEach((r, i) => r.classList.toggle("puesto", !mia && i === +realce.value));
+      realce.setAttribute("aria-valuetext", rotulos[realce.value].textContent);
+      img.src = archivo(color, n);
+      img.alt = mia ? ALT.mia : ALT[color] + ALT[n];
     };
-    botones.forEach((b) => b.addEventListener("click", () => {
-      if (b.dataset.color) color = b.dataset.color;
-      if (b.dataset.nivel) nivel = b.dataset.nivel;
-      poner(false);
-    }));
-    mia.addEventListener("click", () => poner(mia.getAttribute("aria-pressed") !== "true"));
-    // the other images, as soon as the section gets close (so the change is instant)
+    botones.forEach((b) => b.addEventListener("click", () => { color = b.dataset.color; poner(); }));
+    // mi versión es una sola imagen: al mover el realce se vuelve al color original
+    realce.addEventListener("input", () => { if (color === "mia") color = "color"; poner(); });
+    poner();
+    // las otras imágenes, en cuanto la sección se acerca (el cambio es al momento)
     new IntersectionObserver((es, obs) => {
       if (!es[0].isIntersecting) return;
       obs.disconnect();
-      for (const c of ["neutra", "color"]) for (const n of ["bajo", "medio", "alto"]) new Image().src = `../img/estilos/${c}_${n}.jpg`;
-      new Image().src = "../img/estilos/mi_version_1_5.jpg";
+      for (const c of ["neutra", "color"]) for (const n of NIVELES) new Image().src = archivo(c, n);
     }, { rootMargin: "600px" }).observe(img);
   })();
 
-  // Days left until the eclipse of August 2, 2027 (Spanish time)
-  const cuenta = document.getElementById("cuenta");
-  const dias = Math.ceil((Date.parse("2027-08-02T11:00:00+02:00") - Date.now()) / 86400000);
-  if (dias > 0) {
-    cuenta.innerHTML = `<b>${dias}</b> days to go. The path of totality crosses southern Spain, North Africa and Egypt.`;
+  // Días que faltan para el eclipse del 2 de agosto de 2027, contados en el calendario
+  const hoy = new Date();
+  const dias = Math.round((Date.UTC(2027, 7, 2) - Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) / 86400000);
+  if (dias > 1) {
+    const cuenta = document.getElementById("cuenta");
+    cuenta.innerHTML = `<b>${dias} days</b> to go. ${cuenta.textContent}`;
   }
 </script>
 </body>

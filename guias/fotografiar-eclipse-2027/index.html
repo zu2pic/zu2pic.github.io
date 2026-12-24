@@ -177,8 +177,8 @@
   /* Easy Corona · tutorial (V0_71). Los mismos colores y letras que la portada. */
   :root {
     color-scheme: dark;
-    --noche: #141a25; --cielo: #1f2736; --cielo-2: #262f40; --linea: #34405a; --corona: #efe9e1;
-    --gris: #9aa3b6; --gris-2: #717b90; --cobre: #cf8f55; --cobre-claro: #e0a770; --cobre-tinta: #24160a;
+    --noche: #0f141e; --cielo: #151c29; --cielo-2: #1c2535; --linea: #273246; --corona: #f1ece4;
+    --gris: #a4acbe; --gris-2: #747e93; --cobre: #d4945a; --cobre-claro: #e8b07c; --cobre-tinta: #22150a;
     --display: "Barlow Semi Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
     --texto: "Alegreya Sans", "Corbel", "Segoe UI", sans-serif;
     --mono: "IBM Plex Mono", "Consolas", monospace;
@@ -187,7 +187,7 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--noche); color: var(--corona); font: 400 1.125rem/1.6 var(--texto); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font-variant-numeric: lining-nums; background: var(--noche); color: var(--corona); font: 400 1.125rem/1.6 var(--texto); -webkit-font-smoothing: antialiased; }
   img { max-width: 100%; display: block; height: auto; }
   a { color: var(--cobre-claro); text-underline-offset: 3px; }
   a:hover { color: var(--corona); }
@@ -198,7 +198,7 @@
   h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
   h3 { font-size: 1.3rem; margin-top: 8px; }
   p { margin: 0; }
-  .etiqueta { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobre-claro); }
+  .etiqueta { font-family: var(--texto); font-size: 1rem; color: var(--cobre-claro); }
   .entradilla { color: var(--gris); max-width: var(--lectura); font-size: 1.2rem; }
   .barra { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--noche) 82%, transparent);
            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in srgb, var(--linea) 60%, transparent); }
@@ -209,7 +209,6 @@
   .barra nav { display: flex; align-items: center; gap: 22px; }
   .barra nav a { color: var(--gris); text-decoration: none; font-size: 1rem; }
   .barra nav a:hover { color: var(--corona); }
-  .barra nav a.idioma { font: 500 0.82rem/1 var(--mono); letter-spacing: 0.08em; }
   .boton { display: inline-flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--display); letter-spacing: 0.03em; text-decoration: none;
            padding: 12px 18px; border-radius: 3px; background: var(--cobre); color: var(--cobre-tinta) !important; }
   .boton:hover { background: var(--cobre-claro); }
@@ -233,7 +232,7 @@
   figure img { border: 1px solid var(--linea); border-radius: 4px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
   figure.pequena img { max-width: min(640px, 100%); }
   figcaption { margin-top: 10px; color: var(--gris-2); font: 400 0.85rem/1.5 var(--mono); }
-  .beta { display: inline-block; font: 500 0.7rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cobre-tinta);
+  .beta { display: inline-block; font: 500 0.85rem/1 var(--texto); color: var(--cobre-tinta);
           background: var(--cobre); padding: 4px 6px; border-radius: 2px; vertical-align: middle; margin-left: 6px; }
   .nota { padding: 16px 20px; border-left: 3px solid var(--cobre); background: var(--cielo); color: var(--gris) !important; border-radius: 0 4px 4px 0; }
   kbd, .ui { font: 500 1em var(--texto); color: var(--corona); background: var(--cielo-2); padding: 1px 7px; border-radius: 3px; white-space: nowrap; }
@@ -245,7 +244,7 @@
   .correo { font-family: var(--mono); color: var(--corona); }
   .tabla { width: 100%; border-collapse: collapse; font-size: 1rem; }
   .tabla th, .tabla td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
-  .tabla th { font: 500 0.78rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--cobre-claro); }
+  .tabla th { font: 500 1rem var(--texto); color: var(--cobre-claro); }
   .tabla td:first-child { color: var(--corona); }
   .envuelve { overflow-x: auto; max-width: 100%; }
   .tabla th:first-child, .tabla td:first-child { white-space: nowrap; }
@@ -253,11 +252,14 @@
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
   .boton.secundario { background: transparent; color: var(--corona) !important; border: 1px solid var(--linea); }
   .boton.secundario:hover { border-color: var(--cobre-claro); }
+  .barra .marca, .barra .boton { white-space: nowrap; }
+  .barra .corto { display: none; }
+  @media (max-width: 440px) { .barra nav { gap: 14px; } .barra .boton { padding: 11px 14px; } .barra .si-cabe { display: none; } .barra .corto { display: inline; } }
 </style>
 <style>
   .pie-guias { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; padding: 0; font-size: 0.95rem; }
-  .pie-guias a { color: var(--gris, #9aa3b6); }
-  .pie-solo { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--gris-2, #717b90); }
+  .pie-guias a { color: var(--gris, #a4acbe); }
+  .pie-solo { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--gris-2, #747e93); }
 </style>
 </head>
 <body>
@@ -270,14 +272,13 @@
       <a class="ocultable" href="../../guias/procesar-fotos-eclipse/">Procesar el HDR</a>
       <a class="ocultable" href="../../tecnica/">Por dentro</a>
       <a class="idioma" href="../../en/guides/photograph-total-eclipse-2027/" hreflang="en" lang="en" data-idioma="en">English</a>
-      <a class="boton" href="../../#descargar">Descargar gratis</a>
+      <a class="boton" href="../../#descargar">Descargar<span class="si-cabe"> gratis</span></a>
     </nav>
   </div>
 </header>
 
 <main id="inicio">
   <div class="envoltura cabeza">
-    <p class="etiqueta">Guía</p>
     <h1>Cómo fotografiar el eclipse total del 2 de agosto de 2027</h1>
     <p class="entradilla">Dónde y cuándo ocurre la totalidad en España, qué equipo llevar y qué serie de exposiciones disparar para sacar después la corona entera, la cromosfera y la luz cenicienta.</p>
     <ol class="indice"><li><a href="#datos">Qué va a pasar</a></li><li><a href="#donde">Dónde colocarte</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#serie">La serie de exposiciones</a></li><li><a href="#capas">Cromosfera y luz cenicienta</a></li><li><a href="#errores">Errores típicos</a></li><li><a href="#despues">Y después, el HDR</a></li><li><a href="#fuentes">Fuentes</a></li></ol>
@@ -447,8 +448,8 @@
   <div class="envoltura">
     <p>Easy Corona © 2026 Iker Zubizarreta · Contacto: <span class="correo">zu3run@gmail.com</span></p>
     <p><a href="../../legal/contrato.html">Contrato de licencia</a> · <a href="../../legal/privacidad.html">Privacidad</a></p>
-  </div>
-<nav class="pie-guias" aria-label="Guías"><span>Guías:</span><a href="../../guias/fotografiar-eclipse-2027/">Fotografiar el eclipse de 2027</a><a href="../../guias/procesar-fotos-eclipse/">Procesar las fotos de un eclipse</a></nav>
+  <nav class="pie-guias" aria-label="Guías"><span>Guías:</span><a href="../../guias/fotografiar-eclipse-2027/">Fotografiar el eclipse de 2027</a><a href="../../guias/procesar-fotos-eclipse/">Procesar las fotos de un eclipse</a></nav>
+</div>
 </footer>
 <script>
   try { localStorage.setItem("easycorona_idioma", "es"); } catch (e) {}
